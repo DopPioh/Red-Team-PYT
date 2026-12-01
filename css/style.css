@@ -280,19 +280,52 @@ button { color: inherit; }
 .calendar-day:hover, .calendar-day.selected { background: rgb(229 9 20 / 9%); border-color: var(--red); }
 .calendar-day:focus-visible { outline: 2px solid #ff6b72; outline-offset: 2px; }
 .calendar-day.empty { background: transparent; border-color: transparent; cursor: default; }
+.calendar-day.cheer-practice-day {
+  background: linear-gradient(145deg, rgb(229 9 20 / 24%), rgb(153 0 0 / 16%));
+  border-color: #ff656d;
+  box-shadow: inset 0 0 0 1px rgb(255 101 109 / 18%);
+}
+
+.calendar-day.cheer-practice-day:hover, .calendar-day.cheer-practice-day.selected {
+  background: linear-gradient(145deg, rgb(229 9 20 / 38%), rgb(153 0 0 / 27%));
+  border-color: #ff969b;
+}
+
 .calendar-day-number { align-self: flex-end; color: #d4d4d8; font-size: 13px; }
 .calendar-day.has-events .calendar-day-number { color: #ff777e; font-weight: 700; }
+.calendar-day.cheer-practice-day .calendar-day-number { color: #fff; }
+.calendar-highlight-badge {
+  align-self: flex-start;
+  padding: 2px 5px;
+  color: #fff;
+  background: var(--red);
+  border-radius: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
 .calendar-event-labels { display: grid; gap: 4px; }
 .calendar-event-label { display: flex; min-width: 0; align-items: center; gap: 5px; padding: 3px 4px; color: #ffc2c5; background: rgb(229 9 20 / 13%); border-radius: 4px; }
+.calendar-event-label.cheer-practice-label { color: #fff; background: linear-gradient(90deg, #e50914, #990000); font-weight: 700; }
 .calendar-event-dot { display: none; flex: 0 0 6px; width: 6px; height: 6px; background: #ff656d; border-radius: 50%; }
+.calendar-event-label.cheer-practice-label .calendar-event-dot { background: #ffd166; }
 .calendar-event-text { overflow: hidden; font-size: 9px; line-height: 1.3; text-overflow: ellipsis; }
 .calendar-more { padding-left: 4px; color: var(--muted); font-size: 9px; }
 .calendar-day-detail { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
 .calendar-day-detail h3 { margin: 0 0 10px; font-size: 14px; }
 .calendar-event-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .calendar-event-detail { min-width: 0; padding: 12px 14px; background: var(--page); border-left: 3px solid var(--red); border-radius: 8px; }
+.calendar-event-detail.cheer-practice-detail {
+  background: linear-gradient(100deg, rgb(229 9 20 / 18%), var(--page) 75%);
+  border-left-color: #ff656d;
+  box-shadow: inset 0 0 0 1px rgb(229 9 20 / 18%);
+}
+
 .calendar-event-detail-meta { display: flex; justify-content: space-between; gap: 8px; color: #ff777e; font-size: 11px; }
 .calendar-event-detail-meta span:last-child { color: var(--muted); text-align: right; }
+.calendar-event-detail.cheer-practice-detail .calendar-event-detail-meta span:last-child { color: #ff969b; font-weight: 700; }
 .calendar-event-detail h4 { margin: 6px 0 0; font-size: 13px; }
 .calendar-empty { margin: 0; padding: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; font-size: 12px; }
 
@@ -451,6 +484,7 @@ button { color: inherit; }
   .calendar-weekdays span { padding: 6px 0; font-size: 10px; }
   .calendar-day { min-height: 58px; gap: 4px; padding: 5px 3px; border-radius: 6px; }
   .calendar-day-number { font-size: 11px; }
+  .calendar-highlight-badge { padding: 1px 3px; font-size: 7px; }
   .calendar-event-label { justify-content: center; padding: 2px; background: transparent; }
   .calendar-event-dot { display: block; }
   .calendar-event-text { display: none; }

@@ -264,20 +264,22 @@ function renderCalendar(calendar) {
   const dayCells = Array.from({ length: daysInMonth }, (_, index) => {
     const day = index + 1;
     const events = eventsByDay.get(day) || [];
+    const hasCheerPractice = events.some((item) => String(item.note || "").trim() === "ซ้อมเชียร์");
     const labels = events.slice(0, 2).map((item) => `
-      <span class="calendar-event-label">
+      <span class="calendar-event-label${String(item.note || "").trim() === "ซ้อมเชียร์" ? " cheer-practice-label" : ""}">
         <span class="calendar-event-dot" aria-hidden="true"></span>
         <span class="calendar-event-text">${escapeHtml(item.event)}</span>
       </span>
     `).join("");
     const more = events.length > 2 ? `<span class="calendar-more">+${events.length - 2}</span>` : "";
     const selected = day === selectedCalendarDay;
-    const ariaLabel = `วันที่ ${day} ${monthName} ${monthDate.buddhistYear}${events.length ? ` มี ${events.length} กิจกรรม` : " ไม่มีรายการกิจกรรม"}`;
+    const ariaLabel = `วันที่ ${day} ${monthName} ${monthDate.buddhistYear}${hasCheerPractice ? " เป็นวันซ้อมเชียร์" : events.length ? ` มี ${events.length} กิจกรรม` : " ไม่มีรายการกิจกรรม"}`;
 
     return `
-      <button class="calendar-day${events.length ? " has-events" : ""}${selected ? " selected" : ""}"
+      <button class="calendar-day${events.length ? " has-events" : ""}${hasCheerPractice ? " cheer-practice-day" : ""}${selected ? " selected" : ""}"
         type="button" data-calendar-day="${day}" aria-label="${escapeHtml(ariaLabel)}" aria-pressed="${selected}">
         <span class="calendar-day-number">${day}</span>
+        ${hasCheerPractice ? '<span class="calendar-highlight-badge">ซ้อมเชียร์</span>' : ""}
         <span class="calendar-event-labels">${labels}${more}</span>
       </button>
     `;
@@ -288,7 +290,7 @@ function renderCalendar(calendar) {
   const selectedEvents = eventsByDay.get(selectedCalendarDay) || [];
   const selectedEventMarkup = selectedEvents.length
     ? selectedEvents.map((item) => `
-      <article class="calendar-event-detail">
+      <article class="calendar-event-detail${String(item.note || "").trim() === "ซ้อมเชียร์" ? " cheer-practice-detail" : ""}">
         <div class="calendar-event-detail-meta"><span>${escapeHtml(item.date)}</span><span>${escapeHtml(item.note)}</span></div>
         <h4>${escapeHtml(item.event)}</h4>
       </article>
