@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="ภาพกิจกรรมและตารางการแข่งขันของคณะสีแดง">
+  <title>แกลเลอรี | RED TEAM Sport Day 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="gallery">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="" width="42" height="42">
+      <span class="brand-copy"><strong>RED TEAM</strong><small>SPORT DAY 2026</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="เมนูหลัก">
+      <a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> หน้าแรก</a>
+      <a class="nav-link" href="schedule.html"><i class="fa-regular fa-calendar"></i> กำหนดการ</a>
+      <a class="nav-link" href="gallery.html" aria-current="page"><i class="fa-regular fa-images"></i> แกลเลอรี</a>
+      <a class="nav-link" href="about.html"><i class="fa-regular fa-user"></i> เกี่ยวกับเรา</a>
+    </nav>
+    <span class="team-badge"><i class="fa-solid fa-shield-halved"></i> สีแดง</span>
+  </header>
+
+  <main class="site-main" id="main-content">
+    <section class="page-heading">
+      <p class="eyebrow">MOMENTS & MEMORIES</p>
+      <h1><i class="fa-regular fa-images"></i> แกลเลอรี</h1>
+      <p>ภาพกิจกรรมและข้อมูลการแข่งขันของคณะสีแดง</p>
+    </section>
+    <section class="section-block" aria-label="ภาพกิจกรรม">
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© 2026 RED TEAM · Sport Day</p></footer>
+  <nav class="mobile-nav" aria-label="เมนูหลัก">
+    <a class="mobile-nav-link" href="index.html"><i class="fa-solid fa-house"></i><span>หน้าแรก</span></a>
+    <a class="mobile-nav-link" href="schedule.html"><i class="fa-regular fa-calendar"></i><span>กำหนดการ</span></a>
+    <a class="mobile-nav-link" href="gallery.html" aria-current="page"><i class="fa-regular fa-images"></i><span>แกลเลอรี</span></a>
+    <a class="mobile-nav-link" href="about.html"><i class="fa-regular fa-user"></i><span>เกี่ยวกับเรา</span></a>
+  </nav>
+
+  <div id="image-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-image></div>
+    <section class="image-modal-card" role="dialog" aria-modal="true" aria-labelledby="full-image-caption">
+      <button class="modal-close" type="button" aria-label="ปิด" data-close-image>&times;</button>
+      <img id="full-image" src="" alt="">
+      <p id="full-image-caption"></p>
+    </section>
+  </div>
+</body>
+</html>

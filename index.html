@@ -2,107 +2,68 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>คณะสีแดง - RED TEAM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="ข่าวสารและประกาศจากคณะสีแดง RED TEAM Sport Day 2026">
+  <title>หน้าแรก | RED TEAM Sport Day 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
-<body>
-
-  <div class="mobile-container">
-    <!-- Header -->
-    <header class="top-header">
-      <div class="logo-section">
-        <div class="member-avatar-mini" style="width:28px;height:28px;font-size:12px;">🔴</div>
-        <h1>RED TEAM PYT</h1>
-      </div>
-      <div style="font-size: 12px; color: #8e8e8e; font-weight: bold;">Sport Day 2026</div>
-    </header>
-
-    <!-- Main Content Area -->
-    <main class="main-content">
-      
-      <!-- TAB 1: หน้าแรก (Home) -->
-      <section id="tab-home" class="tab-content active">
-        <!-- Stories Bar -->
-        <div class="stories-container" id="stories-container">
-          <!-- Loaded dynamically from news.json -->
-        </div>
-
-        <!-- News Feed -->
-        <div id="posts-feed">
-          <!-- Loaded dynamically from news.json -->
-        </div>
-      </section>
-
-      <!-- TAB 2: กำหนดการ (Schedule) -->
-      <section id="tab-schedule" class="tab-content">
-        <div id="schedule-list">
-          <!-- Loaded dynamically from schedule.json -->
-        </div>
-      </section>
-
-      <!-- TAB 3: แกลเลอรี (Gallery) -->
-      <section id="tab-gallery" class="tab-content">
-        <div class="section-title">📷 แกลเลอรี / ตารางภาพ</div>
-        <div class="gallery-grid">
-          <div class="gallery-item" onclick="openModal('images/image_14e9a8.jpg')">
-            <img src="images/image_14e9a8.jpg" alt="ตารางซ้อมเชียร์" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Schedule+Table'">
-          </div>
-          <div class="gallery-item" onclick="openModal('images/image_14e9e8.jpg')">
-            <img src="images/image_14e9e8.jpg" alt="ตารางเปตอง" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Petanque'">
-          </div>
-          <div class="gallery-item" onclick="openModal('images/image_14ea04.jpg')">
-            <img src="images/image_14ea04.jpg" alt="ตารางวอลเลย์บอล" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Volleyball'">
-          </div>
-          <div class="gallery-item" onclick="openModal('images/image_14ea0a.jpg')">
-            <img src="images/image_14ea0a.jpg" alt="ตารางตะกร้อ" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Takraw'">
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: เกี่ยวกับสี / โครงสร้างสี (About / Profile) -->
-      <section id="tab-profile" class="tab-content">
-        <div class="profile-header">
-          <div class="profile-avatar">🔴</div>
-          <div class="profile-name">คณะสีแดง (RED TEAM)</div>
-          <div class="profile-bio">ศูนย์รวมข้อมูล ประกาศ กฎระเบียบ และตารางแข่งขัน Sport Day 2026</div>
-        </div>
-
-        <div class="section-title">👤 โครงสร้างคณะกรรมการสี</div>
-        <div class="member-list" id="member-list">
-          <!-- Loaded dynamically from members.json -->
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Bottom Navigation Bar (IG Style) -->
-    <nav class="bottom-nav">
-      <div class="nav-item active" data-tab="tab-home">
-        <span class="nav-icon">🏠</span>
-        <span>หน้าแรก</span>
-      </div>
-      <div class="nav-item" data-tab="tab-schedule">
-        <span class="nav-icon">📅</span>
-        <span>กำหนดการ</span>
-      </div>
-      <div class="nav-item" data-tab="tab-gallery">
-        <span class="nav-icon">📷</span>
-        <span>แกลเลอรี</span>
-      </div>
-      <div class="nav-item" data-tab="tab-profile">
-        <span class="nav-icon">👤</span>
-        <span>เกี่ยวกับสี</span>
-      </div>
+<body data-page="home">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="" width="42" height="42">
+      <span class="brand-copy"><strong>RED TEAM</strong><small>SPORT DAY 2026</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="เมนูหลัก">
+      <a class="nav-link" href="index.html" aria-current="page"><i class="fa-solid fa-house"></i> หน้าแรก</a>
+      <a class="nav-link" href="schedule.html"><i class="fa-regular fa-calendar"></i> กำหนดการ</a>
+      <a class="nav-link" href="gallery.html"><i class="fa-regular fa-images"></i> แกลเลอรี</a>
+      <a class="nav-link" href="about.html"><i class="fa-regular fa-user"></i> เกี่ยวกับเรา</a>
     </nav>
-  </div>
+    <span class="team-badge"><i class="fa-solid fa-shield-halved"></i> สีแดง</span>
+  </header>
 
-  <!-- Image Modal View -->
-  <div id="image-modal" class="modal" onclick="closeModal()">
-    <span class="modal-close">&times;</span>
-    <img id="modal-img" src="" alt="Full view">
-  </div>
+  <main class="site-main" id="main-content">
+    <section class="page-hero home-hero">
+      <p class="eyebrow">คณะสีแดง · RED TEAM</p>
+      <h1>รวมพลังสีแดง<br><span>พร้อมลุย Sport Day 2026</span></h1>
+      <p>ข่าวประกาศ กฎระเบียบ และข้อมูลสำคัญ อัปเดตไว้ในที่เดียว</p>
+      <a class="hero-link" href="schedule.html">ดูกำหนดการ <i class="fa-solid fa-arrow-right"></i></a>
+    </section>
 
-  <script src="js/app.js"></script>
+    <section class="section-block" aria-labelledby="updates-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LATEST UPDATES</p>
+          <h2 id="updates-heading">ข่าวสารและประกาศ</h2>
+        </div>
+      </div>
+      <div id="stories-bar" class="stories-bar" aria-label="ประกาศสำคัญ"></div>
+      <div id="feed-filters" class="filter-row" aria-label="กรองข่าว"></div>
+      <div id="feed-list" class="feed-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© 2026 RED TEAM · Sport Day</p></footer>
+  <nav class="mobile-nav" aria-label="เมนูหลัก">
+    <a class="mobile-nav-link" href="index.html" aria-current="page"><i class="fa-solid fa-house"></i><span>หน้าแรก</span></a>
+    <a class="mobile-nav-link" href="schedule.html"><i class="fa-regular fa-calendar"></i><span>กำหนดการ</span></a>
+    <a class="mobile-nav-link" href="gallery.html"><i class="fa-regular fa-images"></i><span>แกลเลอรี</span></a>
+    <a class="mobile-nav-link" href="about.html"><i class="fa-regular fa-user"></i><span>เกี่ยวกับเรา</span></a>
+  </nav>
+
+  <div id="detail-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="ปิด" data-close-modal>&times;</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+    </section>
+  </div>
 </body>
 </html>
