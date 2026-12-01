@@ -211,7 +211,7 @@ button { color: inherit; }
 }
 
 .feed-list { display: grid; gap: 14px; }
-.feed-card, .schedule-card, .member-card {
+.feed-card, .member-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -245,12 +245,64 @@ button { color: inherit; }
 .page-heading > p:last-child { margin: 9px 0 0; color: var(--muted); }
 .schedule-filters { padding-top: 6px; }
 .schedule-list { display: grid; gap: 28px; }
-.schedule-group { display: grid; gap: 11px; }
-.schedule-group h2 { margin: 0; color: #ff6b72; font-size: 14px; letter-spacing: .3px; }
-.schedule-card { padding: 16px 18px; border-left: 4px solid var(--red); }
-.schedule-card-header { display: flex; justify-content: space-between; gap: 12px; color: #ff777e; font-size: 12px; font-weight: 600; }
-.schedule-card-header span:last-child { color: var(--muted); text-align: right; }
-.schedule-card h3 { margin: 7px 0 0; font-size: 15px; }
+.calendar-widget, .sport-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.calendar-widget { padding: 22px; }
+.calendar-widget-header, .sports-section-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.calendar-widget-header h2, .sports-section-header h2 { margin: 0; font-size: 20px; }
+.calendar-widget-header .eyebrow, .sports-section-header .eyebrow { margin-bottom: 4px; }
+.calendar-month-label { padding: 7px 12px; color: #ffc2c5; background: rgb(229 9 20 / 12%); border: 1px solid rgb(229 9 20 / 25%); border-radius: 999px; font-size: 13px; white-space: nowrap; }
+.calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.calendar-weekdays { margin-top: 20px; }
+.calendar-weekdays span { padding: 8px 4px; color: var(--muted); text-align: center; font-size: 12px; }
+.calendar-grid { margin-top: 5px; }
+.calendar-day {
+  display: flex;
+  min-width: 0;
+  min-height: 104px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 8px;
+  color: var(--text);
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.calendar-day:hover, .calendar-day.selected { background: rgb(229 9 20 / 9%); border-color: var(--red); }
+.calendar-day:focus-visible { outline: 2px solid #ff6b72; outline-offset: 2px; }
+.calendar-day.empty { background: transparent; border-color: transparent; cursor: default; }
+.calendar-day-number { align-self: flex-end; color: #d4d4d8; font-size: 13px; }
+.calendar-day.has-events .calendar-day-number { color: #ff777e; font-weight: 700; }
+.calendar-event-labels { display: grid; gap: 4px; }
+.calendar-event-label { display: flex; min-width: 0; align-items: center; gap: 5px; padding: 3px 4px; color: #ffc2c5; background: rgb(229 9 20 / 13%); border-radius: 4px; }
+.calendar-event-dot { display: none; flex: 0 0 6px; width: 6px; height: 6px; background: #ff656d; border-radius: 50%; }
+.calendar-event-text { overflow: hidden; font-size: 9px; line-height: 1.3; text-overflow: ellipsis; }
+.calendar-more { padding-left: 4px; color: var(--muted); font-size: 9px; }
+.calendar-day-detail { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.calendar-day-detail h3 { margin: 0 0 10px; font-size: 14px; }
+.calendar-event-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.calendar-event-detail { min-width: 0; padding: 12px 14px; background: var(--page); border-left: 3px solid var(--red); border-radius: 8px; }
+.calendar-event-detail-meta { display: flex; justify-content: space-between; gap: 8px; color: #ff777e; font-size: 11px; }
+.calendar-event-detail-meta span:last-child { color: var(--muted); text-align: right; }
+.calendar-event-detail h4 { margin: 6px 0 0; font-size: 13px; }
+.calendar-empty { margin: 0; padding: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; font-size: 12px; }
+
+.sports-section { display: grid; gap: 16px; }
+.sports-section-header { margin-bottom: 2px; }
+.sports-section-header > span { color: var(--muted); font-size: 12px; }
+.sport-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sport-card { min-width: 0; padding: 16px; border-top: 3px solid var(--red); }
+.sport-card h3 { margin: 0; font-size: 15px; }
+.sport-card h3 i { margin-right: 6px; color: #ff6b72; }
 .match-list { display: grid; gap: 8px; margin-top: 13px; }
 .match-card { padding: 12px; background: var(--page); border: 1px solid var(--border); border-radius: 9px; }
 .match-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
@@ -352,6 +404,7 @@ button { color: inherit; }
   .section-block { margin-top: 30px; }
   .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
   .member-grid { grid-template-columns: 1fr; }
+  .sport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mobile-nav {
     position: fixed;
     right: 0;
@@ -390,6 +443,21 @@ button { color: inherit; }
   .about-hero p:not(.eyebrow) { font-size: 12px; }
   .member-card { padding: 12px; }
   .schedule-card { padding: 13px; }
+  .calendar-widget { padding: 14px 10px; }
+  .calendar-widget-header { align-items: flex-start; }
+  .calendar-widget-header h2, .sports-section-header h2 { font-size: 16px; }
+  .calendar-month-label { padding: 5px 8px; font-size: 10px; }
+  .calendar-weekdays, .calendar-grid { gap: 3px; }
+  .calendar-weekdays span { padding: 6px 0; font-size: 10px; }
+  .calendar-day { min-height: 58px; gap: 4px; padding: 5px 3px; border-radius: 6px; }
+  .calendar-day-number { font-size: 11px; }
+  .calendar-event-label { justify-content: center; padding: 2px; background: transparent; }
+  .calendar-event-dot { display: block; }
+  .calendar-event-text { display: none; }
+  .calendar-more { padding: 0; text-align: center; font-size: 8px; }
+  .calendar-event-details { grid-template-columns: 1fr; }
+  .calendar-event-detail { padding: 10px; }
+  .sport-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

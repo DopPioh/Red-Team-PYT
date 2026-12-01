@@ -3,6 +3,7 @@ let newsData = { stories: [], posts: [] };
 let scheduleData = { calendar: [], sports: [] };
 let feedCategory = "all";
 let scheduleFilter = "all";
+let selectedCalendarDay = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   if (page === "home") loadNews();
@@ -126,6 +127,10 @@ function renderFeed() {
 async function loadSchedule() {
   try {
     scheduleData = await loadData("data/schedule.json");
+    const firstEventDate = (scheduleData.calendar || [])
+      .map((item) => parseThaiDate(item.date))
+      .find(Boolean);
+    if (firstEventDate) selectedCalendarDay = firstEventDate.startDay;
     renderSchedule();
     const filters = document.querySelector(".schedule-filters");
     filters.addEventListener("click", (event) => {
@@ -138,6 +143,15 @@ async function loadSchedule() {
         filterButton.setAttribute("aria-pressed", String(isActive));
       });
       renderSchedule();
+    });
+
+    document.querySelector("#schedule-content").addEventListener("click", (event) => {
+      const dayButton = event.target.closest("[data-calendar-day]");
+      if (!dayButton) return;
+      selectedCalendarDay = Number(dayButton.dataset.calendarDay);
+      renderSchedule();
+      const selectedButton = document.querySelector(`[data-calendar-day="${selectedCalendarDay}"]`);
+      if (selectedButton) selectedButton.focus();
     });
   } catch (error) {
     console.error(error);
@@ -153,26 +167,20 @@ function renderSchedule() {
   const sports = Array.isArray(scheduleData.sports) ? scheduleData.sports : [];
 
   if (scheduleFilter !== "sports" && calendar.length) {
-    groups.push(`
-      <section class="schedule-group">
-        <h2>กิจกรรมและวันซ้อม · ธันวาคม 2569</h2>
-        ${calendar.map((item) => `
-          <article class="schedule-card">
-            <div class="schedule-card-header"><span><i class="fa-regular fa-calendar"></i> ${escapeHtml(item.date)}</span><span>${escapeHtml(item.note)}</span></div>
-            <h3>${escapeHtml(item.event)}</h3>
-          </article>
-        `).join("")}
-      </section>
-    `);
+    groups.push(renderCalendar(calendar));
   }
 
   if (scheduleFilter !== "calendar" && sports.length) {
     groups.push(`
-      <section class="schedule-group">
-        <h2>ตารางการแข่งขันกีฬา · Sport Day 2026</h2>
+      <section class="sports-section">
+        <header class="sports-section-header">
+          <div><p class="eyebrow">SPORT DAY 2026</p><h2>ตารางแข่งขันกีฬา</h2></div>
+          <span>${sports.length} ชนิดกีฬา</span>
+        </header>
+        <div class="sport-grid">
         ${sports.map((group) => `
-          <article class="schedule-card">
-            <h3><i class="fa-solid fa-trophy"></i> ${escapeHtml(group.sport)}</h3>
+          <article class="sport-card">
+            <h3><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${escapeHtml(group.sport)}</h3>
             <div class="match-list">
               ${(Array.isArray(group.matches) ? group.matches : []).map((match) => `
                 <div class="match-card">
@@ -180,15 +188,127 @@ function renderSchedule() {
                   <p>${escapeHtml(match.pair)}</p>
                   <small>ผลการแข่งขัน: ${escapeHtml(match.result)}</small>
                 </div>
-              `).join("")}
+              `).join("") || '<p class="calendar-empty">ยังไม่มีรายการแข่งขัน</p>'}
             </div>
           </article>
         `).join("")}
+        </div>
       </section>
     `);
   }
 
   container.innerHTML = groups.length ? groups.join("") : '<p class="empty-state">ยังไม่มีข้อมูลกำหนดการในหมวดนี้</p>';
+}
+
+const thaiMonths = [
+  "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+  "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+];
+
+const thaiMonthIndexes = {
+  "ม.ค": 0, "มกราคม": 0,
+  "ก.พ": 1, "กุมภาพันธ์": 1,
+  "มี.ค": 2, "มีนาคม": 2,
+  "เม.ย": 3, "เมษายน": 3,
+  "พ.ค": 4, "พฤษภาคม": 4,
+  "มิ.ย": 5, "มิถุนายน": 5,
+  "ก.ค": 6, "กรกฎาคม": 6,
+  "ส.ค": 7, "สิงหาคม": 7,
+  "ก.ย": 8, "กันยายน": 8,
+  "ต.ค": 9, "ตุลาคม": 9,
+  "พ.ย": 10, "พฤศจิกายน": 10,
+  "ธ.ค": 11, "ธันวาคม": 11
+};
+
+function parseThaiDate(value) {
+  const match = String(value || "").match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+([ก-๙.]+)\s+(\d{4})$/);
+  if (!match) return null;
+
+  const monthIndex = thaiMonthIndexes[match[3].replace(/\.$/, "")];
+  if (monthIndex === undefined) return null;
+
+  return {
+    startDay: Number(match[1]),
+    endDay: Number(match[2] || match[1]),
+    monthIndex,
+    buddhistYear: Number(match[4]),
+    year: Number(match[4]) - 543
+  };
+}
+
+function renderCalendar(calendar) {
+  const monthDate = calendar.map((item) => parseThaiDate(item.date)).find(Boolean);
+  if (!monthDate) return '<p class="empty-state">รูปแบบวันที่ในกำหนดการไม่ถูกต้อง</p>';
+
+  const monthName = thaiMonths[monthDate.monthIndex];
+  const daysInMonth = new Date(monthDate.year, monthDate.monthIndex + 1, 0).getDate();
+  const firstWeekday = new Date(monthDate.year, monthDate.monthIndex, 1).getDay();
+  const eventsByDay = new Map();
+
+  calendar.forEach((item) => {
+    const date = parseThaiDate(item.date);
+    if (!date || date.monthIndex !== monthDate.monthIndex || date.year !== monthDate.year) return;
+    for (let day = date.startDay; day <= date.endDay; day += 1) {
+      const events = eventsByDay.get(day) || [];
+      events.push(item);
+      eventsByDay.set(day, events);
+    }
+  });
+
+  if (!selectedCalendarDay || selectedCalendarDay > daysInMonth) {
+    selectedCalendarDay = monthDate.startDay;
+  }
+
+  const weekdays = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+  const emptyCells = Array.from({ length: firstWeekday }, () => '<span class="calendar-day empty" aria-hidden="true"></span>');
+  const dayCells = Array.from({ length: daysInMonth }, (_, index) => {
+    const day = index + 1;
+    const events = eventsByDay.get(day) || [];
+    const labels = events.slice(0, 2).map((item) => `
+      <span class="calendar-event-label">
+        <span class="calendar-event-dot" aria-hidden="true"></span>
+        <span class="calendar-event-text">${escapeHtml(item.event)}</span>
+      </span>
+    `).join("");
+    const more = events.length > 2 ? `<span class="calendar-more">+${events.length - 2}</span>` : "";
+    const selected = day === selectedCalendarDay;
+    const ariaLabel = `วันที่ ${day} ${monthName} ${monthDate.buddhistYear}${events.length ? ` มี ${events.length} กิจกรรม` : " ไม่มีรายการกิจกรรม"}`;
+
+    return `
+      <button class="calendar-day${events.length ? " has-events" : ""}${selected ? " selected" : ""}"
+        type="button" data-calendar-day="${day}" aria-label="${escapeHtml(ariaLabel)}" aria-pressed="${selected}">
+        <span class="calendar-day-number">${day}</span>
+        <span class="calendar-event-labels">${labels}${more}</span>
+      </button>
+    `;
+  });
+  const trailingCellCount = (7 - ((firstWeekday + daysInMonth) % 7)) % 7;
+  const trailingCells = Array.from({ length: trailingCellCount }, () => '<span class="calendar-day empty" aria-hidden="true"></span>');
+
+  const selectedEvents = eventsByDay.get(selectedCalendarDay) || [];
+  const selectedEventMarkup = selectedEvents.length
+    ? selectedEvents.map((item) => `
+      <article class="calendar-event-detail">
+        <div class="calendar-event-detail-meta"><span>${escapeHtml(item.date)}</span><span>${escapeHtml(item.note)}</span></div>
+        <h4>${escapeHtml(item.event)}</h4>
+      </article>
+    `).join("")
+    : '<p class="calendar-empty">ไม่มีรายการกิจกรรมในวันนี้</p>';
+
+  return `
+    <section class="calendar-widget" aria-labelledby="calendar-title">
+      <header class="calendar-widget-header">
+        <div><p class="eyebrow">ACTIVITIES & PRACTICE</p><h2 id="calendar-title">กิจกรรมและวันซ้อม</h2></div>
+        <span class="calendar-month-label">${monthName} ${monthDate.buddhistYear}</span>
+      </header>
+      <div class="calendar-weekdays" aria-hidden="true">${weekdays.map((day) => `<span>${day}</span>`).join("")}</div>
+      <div class="calendar-grid" aria-label="ปฏิทินเดือน${monthName} ${monthDate.buddhistYear}">${emptyCells.join("")}${dayCells.join("")}${trailingCells.join("")}</div>
+      <section class="calendar-day-detail" aria-live="polite">
+        <h3>รายการวันที่ ${selectedCalendarDay} ${monthName} ${monthDate.buddhistYear}</h3>
+        <div class="calendar-event-details">${selectedEventMarkup}</div>
+      </section>
+    </section>
+  `;
 }
 
 async function loadGallery() {
