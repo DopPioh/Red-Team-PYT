@@ -2,57 +2,106 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ศูนย์ข้อมูลข่าวสารและกำหนดการ">
-  <title>Red Team PYT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>คณะสีแดง - RED TEAM</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="หน้าแรก">
-      <img src="images/logo.svg" alt="โลโก้ Red Team PYT">
-      <span>
-        <strong>Red Team PYT</strong>
-        <small>ศูนย์ข่าวสารและกำหนดการ</small>
-      </span>
-    </a>
-  </header>
 
-  <main class="page">
-    <section class="hero" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">WELCOME</p>
-        <h1 id="page-title">ข่าวสารและกิจกรรม</h1>
-        <p class="hero-copy">ติดตามประกาศสำคัญ กำหนดการ และข่าวประชาสัมพันธ์ได้ที่นี่</p>
+  <div class="mobile-container">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="logo-section">
+        <div class="member-avatar-mini" style="width:28px;height:28px;font-size:12px;">🔴</div>
+        <h1>RED TEAM PYT</h1>
       </div>
-      <div class="hero-badge" aria-hidden="true">
-        <span>2026</span>
-      </div>
-    </section>
+      <div style="font-size: 12px; color: #8e8e8e; font-weight: bold;">Sport Day 2026</div>
+    </header>
 
-    <section class="content-card" aria-label="ข้อมูลข่าวสาร">
-      <div class="tabs" role="tablist" aria-label="หมวดข้อมูล">
-        <button class="tab active" id="news-tab" role="tab" aria-selected="true" aria-controls="news-panel" data-tab="news">
-          ข่าวประกาศ
-        </button>
-        <button class="tab" id="schedule-tab" role="tab" aria-selected="false" aria-controls="schedule-panel" data-tab="schedule">
-          กำหนดการ
-        </button>
-      </div>
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- TAB 1: หน้าแรก (Home) -->
+      <section id="tab-home" class="tab-content active">
+        <!-- Stories Bar -->
+        <div class="stories-container" id="stories-container">
+          <!-- Loaded dynamically from news.json -->
+        </div>
 
-      <div class="tab-panel active" id="news-panel" role="tabpanel" aria-labelledby="news-tab">
-        <div id="news-list" class="news-list" aria-live="polite"></div>
-      </div>
+        <!-- News Feed -->
+        <div id="posts-feed">
+          <!-- Loaded dynamically from news.json -->
+        </div>
+      </section>
 
-      <div class="tab-panel" id="schedule-panel" role="tabpanel" aria-labelledby="schedule-tab" hidden>
-        <div id="schedule-list" class="schedule-list" aria-live="polite"></div>
-      </div>
-    </section>
-  </main>
+      <!-- TAB 2: กำหนดการ (Schedule) -->
+      <section id="tab-schedule" class="tab-content">
+        <div id="schedule-list">
+          <!-- Loaded dynamically from schedule.json -->
+        </div>
+      </section>
 
-  <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Red Team PYT</p>
-  </footer>
+      <!-- TAB 3: แกลเลอรี (Gallery) -->
+      <section id="tab-gallery" class="tab-content">
+        <div class="section-title">📷 แกลเลอรี / ตารางภาพ</div>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openModal('images/image_14e9a8.jpg')">
+            <img src="images/image_14e9a8.jpg" alt="ตารางซ้อมเชียร์" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Schedule+Table'">
+          </div>
+          <div class="gallery-item" onclick="openModal('images/image_14e9e8.jpg')">
+            <img src="images/image_14e9e8.jpg" alt="ตารางเปตอง" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Petanque'">
+          </div>
+          <div class="gallery-item" onclick="openModal('images/image_14ea04.jpg')">
+            <img src="images/image_14ea04.jpg" alt="ตารางวอลเลย์บอล" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Volleyball'">
+          </div>
+          <div class="gallery-item" onclick="openModal('images/image_14ea0a.jpg')">
+            <img src="images/image_14ea0a.jpg" alt="ตารางตะกร้อ" onerror="this.src='https://via.placeholder.com/300/e50914/ffffff?text=Takraw'">
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: เกี่ยวกับสี / โครงสร้างสี (About / Profile) -->
+      <section id="tab-profile" class="tab-content">
+        <div class="profile-header">
+          <div class="profile-avatar">🔴</div>
+          <div class="profile-name">คณะสีแดง (RED TEAM)</div>
+          <div class="profile-bio">ศูนย์รวมข้อมูล ประกาศ กฎระเบียบ และตารางแข่งขัน Sport Day 2026</div>
+        </div>
+
+        <div class="section-title">👤 โครงสร้างคณะกรรมการสี</div>
+        <div class="member-list" id="member-list">
+          <!-- Loaded dynamically from members.json -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (IG Style) -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" data-tab="tab-home">
+        <span class="nav-icon">🏠</span>
+        <span>หน้าแรก</span>
+      </div>
+      <div class="nav-item" data-tab="tab-schedule">
+        <span class="nav-icon">📅</span>
+        <span>กำหนดการ</span>
+      </div>
+      <div class="nav-item" data-tab="tab-gallery">
+        <span class="nav-icon">📷</span>
+        <span>แกลเลอรี</span>
+      </div>
+      <div class="nav-item" data-tab="tab-profile">
+        <span class="nav-icon">👤</span>
+        <span>เกี่ยวกับสี</span>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Image Modal View -->
+  <div id="image-modal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img id="modal-img" src="" alt="Full view">
+  </div>
 
   <script src="js/app.js"></script>
 </body>

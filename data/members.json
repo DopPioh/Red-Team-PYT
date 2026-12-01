@@ -1,0 +1,14 @@
+{
+  "committee": [
+    {"name": "ทิน", "role": "ประธานสี", "room": "IT401", "avatar": "images/member_thin.png"},
+    {"name": "อัน", "role": "รองประธานสี", "room": "IT401", "avatar": "images/member_an.png"},
+    {"name": "ภูมิ", "role": "ประสานงานอิสระ", "room": "IT401", "avatar": "images/member_phum.png"},
+    {"name": "โฟกัส", "role": "Head สวัสดิการ", "room": "IT401", "avatar": "images/member_focus.png"},
+    {"name": "เนส", "role": "ควบคุมกีฬา", "room": "IT401", "avatar": "images/member_nes.png"},
+    {"name": "วุฒิ", "role": "Head เปตอง", "room": "IT401", "avatar": "images/member_wutt.png"},
+    {"name": "เซน", "role": "Head บาสเกตบอล", "room": "IT401", "avatar": "images/member_zen.png"},
+    {"name": "วุ้นเส้น", "role": "Head ขบวน", "room": "ไม่ทราบ", "avatar": "images/member_woonsen.png"},
+    {"name": "แพม", "role": "Head สแตน", "room": "ไม่ทราบ", "avatar": "images/member_pam.png"},
+    {"name": "อร", "role": "Head หลีดเดอร์", "room": "ไม่ทราบ", "avatar": "images/member_orn.png"}
+  ]
+}
