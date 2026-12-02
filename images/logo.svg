@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">โลโก้ Red Team PYT</title>
-  <circle cx="64" cy="64" r="60" fill="#17263d"/>
-  <circle cx="64" cy="64" r="48" fill="none" stroke="#d3a84c" stroke-width="4"/>
-  <path d="M64 27l8.5 18 19.5 3-14 14 3.5 19.5L64 72l-17.5 9.5L50 62 36 48l19.5-3z" fill="#d3a84c"/>
-  <circle cx="64" cy="64" r="9" fill="#17263d"/>
-</svg>
