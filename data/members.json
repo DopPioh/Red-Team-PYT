@@ -5,37 +5,49 @@
       "role": "ประธานสี",
       "room": "IT401",
       "image": "images/student/tin.jpg",
-      "imagePosition": "center 35%"
+      "imagePosition": "center 25%"
     },
     {
       "name": "อัน",
       "role": "รองประธานสี",
-      "room": "IT401"
+      "room": "IT401",
+      "image": "images/student/panya.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "ภูมิ",
       "role": "ประสานงานอิสระ",
-      "room": "IT401"
+      "room": "IT401",
+      "image": "images/student/poom.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "โฟกัส",
       "role": "Head สวัสดิการ",
-      "room": "IT401"
+      "room": "IT401",
+      "image": "images/student/focus.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "เนส",
-      "role": "ควบคุมกีฬา",
-      "room": "IT401"
+      "role": "ควบคุมกีฬา & Head ตะกร้อ",
+      "room": "IT401",
+      "image": "images/student/nes.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "วุฒิ",
-      "role": "Head เปตอง (ภายใต้ควบคุมกีฬา)",
-      "room": "IT401"
+      "role": "Head เปตอง ",
+      "room": "IT401",
+      "image": "images/student/wit.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "เซน",
-      "role": "Head บาสเกตบอล (ภายใต้ควบคุมกีฬา)",
-      "room": "IT401"
+      "role": "Head บาสเกตบอล",
+      "room": "IT401",
+      "image": "images/student/cen.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "วุ้นเส้น",

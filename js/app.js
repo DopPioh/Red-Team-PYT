@@ -437,7 +437,7 @@ function renderMembers(data) {
   } else {
     const chairman = students.find((member) => member.role === "ประธานสี");
     const leadership = students.filter((member) => ["รองประธานสี", "ประสานงานอิสระ"].includes(member.role));
-    const departmentHeads = students.filter((member) => member.role.startsWith("Head") || ["ควบคุมกีฬา"].includes(member.role));
+    const departmentHeads = students.filter((member) => !["ประธานสี", "รองประธานสี", "ประสานงานอิสระ"].includes(member.role));
 
     document.querySelector("#student-members").innerHTML = `
       ${chairman ? `<div class="student-featured-row">${renderStudentCard(chairman, true)}</div>` : ""}
