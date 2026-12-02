@@ -185,6 +185,7 @@ button { color: inherit; }
   place-items: center;
   width: 57px;
   height: 57px;
+  overflow: hidden;
   background: var(--surface);
   border: 3px solid var(--page);
   border-radius: 50%;
@@ -557,7 +558,7 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
 .hero-link:hover { background: #7f101c; }
 .stories-bar { border-bottom-color: var(--border); }
 .story-ring { color: #fff; background: linear-gradient(135deg, #ee7b87, var(--red)); }
-.story-icon { background: #fffafa; border-color: #fff; }
+.story-icon { background: #fffafa; border-color: #fff; color: var(--red-dark); font-size: 21px; }
 .filter-button { color: var(--muted); background: #fff; border-color: var(--border); }
 .filter-button:hover, .filter-button.active { color: #fff; background: var(--red-dark); border-color: var(--red-dark); }
 .feed-card, .member-card, .calendar-widget, .sport-card, .gallery-card,

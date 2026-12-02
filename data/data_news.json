@@ -1,9 +1,9 @@
 {
   "stories": [
-    {"id": 1, "title": "กฎการซ้อม", "img": "images/story_rules.png"},
-    {"id": 2, "title": "งบประมาณ", "img": "images/story_budget.png"},
-    {"id": 3, "title": "เกณฑ์คะแนน", "img": "images/story_score.png"},
-    {"id": 4, "title": "ซ้อมวันนี้", "img": "images/story_practice.png"}
+    {"id": 1, "title": "กฎการซ้อม", "img": "images/story/rules.png"},
+    {"id": 2, "title": "งบประมาณ", "img": "images/story/budget.png"},
+    {"id": 3, "title": "เกณฑ์คะแนน", "img": "images/story/score.png"},
+    {"id": 4, "title": "ซ้อมวันนี้", "img": "images/story/practice.png"}
   ],
   "posts": [
     {
