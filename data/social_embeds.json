@@ -1,0 +1,29 @@
+{
+  "posts": [
+    {
+      "id": "social-2",
+      "author": "redteam_official",
+      "avatar": "images/logo.png",
+      "date": "2 ธ.ค. 2569",
+      "category": "schedule",
+      "tag": "Facebook Reel",
+      "title": "บรรยากาศกิจกรรมกีฬาสีวันแรก",
+      "platform": "facebook",
+      "url": "https://www.facebook.com/reel/4547455032231305/",
+      "content": "มาชมคลิปบรรยากาศจากโพสต์ Facebook ที่แชร์ไว้ แล้วมาเชียร์สีแดงไปด้วยกัน!"
+    },
+    {
+      "id": "social-1",
+      "author": "redteam_official",
+      "avatar": "images/logo.png",
+      "date": "2 ธ.ค. 2569",
+      "category": "schedule",
+      "tag": "Facebook Reel",
+      "title": "บรรยากาศ Sport Day",
+      "platform": "facebook",
+      "url": "https://www.facebook.com/reel/1531153958830399/",
+      "content": "มาชมคลิปบรรยากาศจากโพสต์ Facebook ที่แชร์ไว้ แล้วมาเชียร์สีแดงไปด้วยกัน!"
+    }
+    
+  ]
+}
