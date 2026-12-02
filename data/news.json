@@ -27,7 +27,7 @@
   ],
   "posts": [
     {
-      "id": "p2",
+      "id": "p1",
       "author": "redteam_official",
       "avatar": "images/logo.png",
       "date": "2 ธ.ค. 2569",
@@ -37,17 +37,6 @@
       "image": "images/Feed/sportday.png",
       "imageAlt": "สมาชิกทีมสีแดงและเพื่อน ๆ ในวัน Sport Day",
       "content": "เก็บภาพบรรยากาศและมิตรภาพจาก Sport Day ไว้เป็นความทรงจำ แล้วมาเชียร์ทีมสีแดงไปด้วยกัน ❤️"
-    },
-    {
-      "id": "p1",
-      "author": "redteam_official",
-      "avatar": "images/logo.png",
-      "date": "2 ธ.ค. 2569",
-      "category": "schedule",
-      "tag": "Facebook Reel",
-      "title": "บรรยากาศ Sport Day",
-      "embed": "facebook-reel",
-      "content": "มาชมคลิปบรรยากาศจากโพสต์ Facebook ที่แชร์ไว้ แล้วมาเชียร์สีแดงไปด้วยกัน!"
     }
   ]
 }

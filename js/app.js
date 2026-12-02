@@ -1,5 +1,6 @@
 const page = document.body.dataset.page;
 let newsData = { stories: [], posts: [] };
+let socialPosts = [];
 let scheduleData = { calendar: [], sports: [] };
 let feedCategory = "all";
 let scheduleFilter = "all";
@@ -37,7 +38,12 @@ function showMessage(container, message) {
 
 async function loadNews() {
   try {
-    newsData = await loadData("data/news.json");
+    const [loadedNews, loadedSocialPosts] = await Promise.all([
+      loadData("data/news.json"),
+      SocialEmbeds.loadPosts()
+    ]);
+    newsData = loadedNews;
+    socialPosts = loadedSocialPosts;
     renderStories();
     renderFeedFilters();
     renderFeed();
@@ -99,7 +105,10 @@ function renderFeedFilters() {
 function renderFeed() {
   const container = document.querySelector("#feed-list");
   if (!container) return;
-  const posts = Array.isArray(newsData.posts) ? newsData.posts : [];
+  const posts = [
+    ...socialPosts,
+    ...(Array.isArray(newsData.posts) ? newsData.posts : [])
+  ];
   const filtered = feedCategory === "all" ? posts : posts.filter((post) => post.category === feedCategory);
 
   if (!filtered.length) {
@@ -113,15 +122,8 @@ function renderFeed() {
       : "RED";
     const media = post.image
       ? `<img class="feed-image" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title || "ภาพประกอบโพสต์")}" loading="lazy">`
-      : post.embed === "facebook-reel"
-        ? `<div class="feed-embed">
-            <iframe
-              src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1531153958830399%2F&amp;show_text=false&amp;width=267&amp;t=0"
-              title="วิดีโอ Facebook Reel จาก RED TEAM"
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowfullscreen></iframe>
-          </div>`
+      : post.platform
+        ? SocialEmbeds.render(post)
         : "";
 
     return `
