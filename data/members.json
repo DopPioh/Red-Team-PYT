@@ -3,7 +3,9 @@
     {
       "name": "ทิน",
       "role": "ประธานสี",
-      "room": "IT401"
+      "room": "IT401",
+      "image": "images/student/tin.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "อัน",

@@ -413,7 +413,58 @@ function renderMembers(data) {
     `).join("");
   };
 
-  document.querySelector("#student-members").innerHTML = renderList(data.students, "room");
+  const students = Array.isArray(data.students) ? data.students : [];
+
+  const renderStudentCard = (member, featured = false) => {
+    const image = member.image ? `<img src="${escapeHtml(member.image)}" alt="${escapeHtml(member.name)}" style="object-position: ${escapeHtml(member.imagePosition || "center 35%")}" loading="lazy">` : `<span class="student-avatar" aria-hidden="true">${escapeHtml((member.name || "R").charAt(0))}</span>`;
+    return `
+      <article class="student-card ${featured ? "student-card-featured" : ""}">
+        <div class="student-photo">
+          ${image}
+          ${featured ? '<span class="student-rank"><i class="fa-solid fa-crown"></i> ประธานสี</span>' : ""}
+        </div>
+        <div class="student-info">
+          <strong>${escapeHtml(member.name)}</strong>
+          <span>${escapeHtml(member.role)}</span>
+          <small>${escapeHtml(member.room || "คณะสีแดง")}</small>
+        </div>
+      </article>
+    `;
+  };
+
+  if (!students.length) {
+    document.querySelector("#student-members").innerHTML = '<p class="empty-state">ยังไม่มีข้อมูลทีมงาน</p>';
+  } else {
+    const chairman = students.find((member) => member.role === "ประธานสี");
+    const leadership = students.filter((member) => ["รองประธานสี", "ประสานงานอิสระ"].includes(member.role));
+    const departmentHeads = students.filter((member) => member.role.startsWith("Head") || ["ควบคุมกีฬา"].includes(member.role));
+
+    document.querySelector("#student-members").innerHTML = `
+      ${chairman ? `<div class="student-featured-row">${renderStudentCard(chairman, true)}</div>` : ""}
+      ${leadership.length ? `
+        <div class="student-section-label"><span>ทีมบริหาร</span></div>
+        <div class="student-card-grid student-card-grid-leadership">
+          ${leadership.map((member) => renderStudentCard(member)).join("")}
+        </div>
+      ` : ""}
+      ${departmentHeads.length ? `
+        <div class="student-section-label"><span>หัวหน้าตามฝ่าย</span></div>
+        <div class="student-card-grid">
+          ${departmentHeads.map((member) => renderStudentCard(member)).join("")}
+        </div>
+      ` : ""}
+    `;
+
+    document.querySelector("#student-members").querySelectorAll(".student-photo img").forEach((image) => {
+      image.addEventListener("error", () => {
+        const fallback = document.createElement("span");
+        fallback.className = "student-avatar";
+        fallback.textContent = (image.alt || "R").charAt(0);
+        image.replaceWith(fallback);
+      }, { once: true });
+    });
+  }
+
   document.querySelector("#advisor-members").innerHTML = renderList(data.advisors, "department");
 }
 
