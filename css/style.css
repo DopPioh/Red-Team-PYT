@@ -1,19 +1,20 @@
 :root {
-  color-scheme: dark;
-  --page: #09090b;
-  --surface: #121214;
-  --surface-raised: #18181b;
-  --border: #29292e;
-  --text: #f5f5f5;
-  --muted: #a1a1aa;
-  --red: #e50914;
-  --red-dark: #990000;
+  color-scheme: light;
+  --page: #fffafa;
+  --surface: #ffffff;
+  --surface-raised: #fff6f7;
+  --border: #efcfd2;
+  --text: #3a2528;
+  --muted: #80666a;
+  --red: #e64a5b;
+  --red-dark: #9f1725;
+  --accent-soft: #fdebed;
   --content-width: 1120px;
 }
 
 * { box-sizing: border-box; }
 
-html { min-width: 320px; scroll-behavior: smooth; }
+html { min-width: 0; scroll-behavior: smooth; }
 
 body {
   min-height: 100vh;
@@ -428,6 +429,79 @@ button { color: inherit; }
 .image-modal-card img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 8px; }
 .image-modal-card p { margin: 12px 0 0; color: #d4d4d8; text-align: center; font-size: 13px; }
 
+/* Light red theme: 60% warm white, 30% soft blush/red surfaces, 10% deep red accents */
+body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
+.site-header {
+  background: rgb(255 250 250 / 94%);
+  box-shadow: 0 1px 18px rgb(159 23 37 / 6%);
+}
+.brand-copy small, .nav-link, .author-copy time, .calendar-weekdays span,
+.match-meta, .match-card small, .member-label, .calendar-more,
+.calendar-event-detail-meta span:last-child, .page-heading > p:last-child,
+.site-footer, .modal-close { color: var(--muted); }
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--red-dark); background: var(--accent-soft); }
+.team-badge { color: var(--red-dark); background: #fde8ea; border-color: #f1bdc3; }
+.page-hero {
+  border-color: #efbfc4;
+  background:
+    radial-gradient(ellipse at 88% 48%, rgb(230 74 91 / 16%), transparent 44%),
+    linear-gradient(120deg, #fdebed 0%, #fffafa 72%);
+  box-shadow: 0 16px 44px rgb(159 23 37 / 7%);
+}
+.home-hero h1 span, .eyebrow, .nav-link[aria-current="page"] i,
+.about-hero h1 span, .page-heading h1 i, .sport-card h3 i,
+.author-mark, .member-mark, .feed-tag, .calendar-day.has-events .calendar-day-number,
+.calendar-event-detail-meta, .match-meta span:last-child, .member-copy span,
+.calendar-event-label, .calendar-month-label, .color-chip { color: var(--red-dark); }
+.page-hero > p:not(.eyebrow), .feed-card > p, .about-hero p:not(.eyebrow),
+.modal-card p, .image-modal-card p { color: #73565a; }
+.hero-link { background: var(--red-dark); box-shadow: 0 8px 18px rgb(159 23 37 / 16%); }
+.hero-link:hover { background: #7f101c; }
+.stories-bar { border-bottom-color: var(--border); }
+.story-ring { color: #fff; background: linear-gradient(135deg, #ee7b87, var(--red)); }
+.story-icon { background: #fffafa; border-color: #fff; }
+.filter-button { color: var(--muted); background: #fff; border-color: var(--border); }
+.filter-button:hover, .filter-button.active { color: #fff; background: var(--red-dark); border-color: var(--red-dark); }
+.feed-card, .member-card, .calendar-widget, .sport-card, .gallery-card,
+.about-hero, .match-card, .calendar-event-detail { box-shadow: 0 8px 28px rgb(159 23 37 / 5%); }
+.feed-card, .member-card, .calendar-widget, .sport-card, .gallery-card,
+.calendar-event-detail, .match-card { background: #fff; }
+.feed-tag, .author-mark, .member-mark, .calendar-month-label,
+.color-chip { background: #fdebed; border-color: #efbfc4; }
+.feed-card h3, .calendar-widget-header h2, .sports-section-header h2,
+.sport-card h3, .match-card p, .member-copy strong, .modal-card h2,
+.about-hero h1, .page-heading h1, .section-heading h2 { color: var(--text); }
+.calendar-day { background: #fffafa; border-color: var(--border); }
+.calendar-day:hover, .calendar-day.selected { background: #fdebed; border-color: var(--red); }
+.calendar-day.cheer-practice-day {
+  background: linear-gradient(145deg, #f6aab2, #fdebed);
+  border-color: var(--red-dark);
+}
+.calendar-day.cheer-practice-day:hover, .calendar-day.cheer-practice-day.selected {
+  background: linear-gradient(145deg, #ef8692, #facfd5);
+  border-color: var(--red-dark);
+}
+.calendar-day-number { color: #80666a; }
+.calendar-day.cheer-practice-day .calendar-day-number { color: var(--red-dark); }
+.calendar-highlight-badge { background: var(--red-dark); color: #fff; }
+.calendar-event-label { background: #fdebed; }
+.calendar-event-label.cheer-practice-label { background: var(--red-dark); color: #fff; }
+.calendar-event-detail { background: #fffafa; border-left-color: var(--red-dark); }
+.calendar-event-detail.cheer-practice-detail {
+  background: linear-gradient(100deg, #fdebed, #fff 75%);
+  border-left-color: var(--red-dark);
+  box-shadow: inset 0 0 0 1px #efcfd2;
+}
+.calendar-event-detail.cheer-practice-detail .calendar-event-detail-meta span:last-child { color: var(--red-dark); }
+.sport-card { border-top-color: var(--red-dark); }
+.member-label { background: #fffafa; border-color: var(--border); }
+.empty-state { color: var(--muted); background: #fff; border-color: var(--border); }
+.modal-backdrop { background: rgb(84 35 41 / 28%); backdrop-filter: blur(4px); }
+.modal-card, .image-modal-card { background: #fff; border-color: var(--border); box-shadow: 0 24px 70px rgb(159 23 37 / 18%); }
+.mobile-nav { background: rgb(255 250 250 / 96%); }
+.mobile-nav-link { color: var(--muted); }
+.mobile-nav-link[aria-current="page"] { color: var(--red-dark); }
+
 @media (max-width: 760px) {
   .site-header { min-height: 66px; padding: 0 18px; }
   .desktop-nav { display: none; }
@@ -492,6 +566,109 @@ button { color: inherit; }
   .calendar-event-details { grid-template-columns: 1fr; }
   .calendar-event-detail { padding: 10px; }
   .sport-grid { grid-template-columns: 1fr; }
+}
+
+/* Mobile-first refinements for small phone screens */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .site-header {
+    min-height: 64px;
+    padding: 0 14px;
+  }
+  .brand { gap: 8px; min-width: 0; }
+  .brand img { width: 38px; height: 38px; flex-basis: 38px; }
+  .brand-copy strong { font-size: 15px; }
+  .brand-copy small { font-size: 8px; }
+  .team-badge {
+    min-width: 0;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .team-badge i { font-size: 12px; }
+  .site-main {
+    width: calc(100% - 24px);
+    padding: 16px 0 24px;
+  }
+  .page-hero {
+    min-height: 0;
+    padding: 26px 20px;
+  }
+  .home-hero h1 { font-size: clamp(30px, 9.2vw, 38px); line-height: 1.18; }
+  .page-hero > p:not(.eyebrow) { font-size: 14px; line-height: 1.75; }
+  .hero-link { min-height: 44px; margin-top: 20px; }
+  .section-block { margin-top: 26px; }
+  .section-heading { margin-bottom: 12px; }
+  .section-heading h2, .page-heading h1 { font-size: 23px; }
+  .stories-bar {
+    gap: 12px;
+    margin-right: -12px;
+    padding-right: 12px;
+    scroll-snap-type: x proximity;
+  }
+  .story-button { min-width: 74px; scroll-snap-align: start; }
+  .story-ring { width: 62px; height: 62px; }
+  .story-icon { width: 55px; height: 55px; }
+  .filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -12px;
+    padding: 14px 12px 14px 0;
+    scrollbar-width: none;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-button { min-height: 40px; flex: 0 0 auto; padding: 8px 13px; }
+  .feed-card { padding: 16px; }
+  .feed-meta { align-items: flex-start; }
+  .feed-tag { max-width: 98px; overflow: hidden; text-overflow: ellipsis; }
+  .feed-card h3 { margin-top: 14px; }
+  .page-heading { padding: 4px 0 16px; }
+  .schedule-filters { margin: 0; }
+  .calendar-widget { padding: 14px 8px; }
+  .calendar-widget-header { align-items: flex-start; }
+  .calendar-widget-header h2, .sports-section-header h2 { font-size: 17px; }
+  .calendar-month-label { max-width: 118px; font-size: 10px; }
+  .calendar-weekdays, .calendar-grid { gap: 3px; }
+  .calendar-day { min-height: 62px; padding: 5px 3px; }
+  .calendar-event-details { grid-template-columns: 1fr; }
+  .calendar-event-detail { padding: 12px; }
+  .sport-grid { grid-template-columns: 1fr; }
+  .sport-card { padding: 14px; }
+  .match-card { padding: 12px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .about-hero { gap: 14px; padding: 22px 16px; }
+  .about-mark { flex-basis: 68px; width: 68px; height: 68px; font-size: 18px; }
+  .about-hero h1 { font-size: 23px; }
+  .about-hero p:not(.eyebrow) { font-size: 12px; }
+  .member-grid { grid-template-columns: 1fr; }
+  .member-card { gap: 8px; padding: 12px; }
+  .member-label { max-width: 82px; text-align: center; }
+  .mobile-nav {
+    min-height: 68px;
+    padding: 6px 4px max(6px, env(safe-area-inset-bottom));
+  }
+  .mobile-nav-link { min-width: 0; font-size: 10px; }
+  .mobile-nav-link i { font-size: 18px; }
+  .site-footer { padding: 18px 16px 92px; }
+  .modal { padding: 14px; }
+  .modal-card { padding: 22px 18px 18px; }
+}
+
+@media (max-width: 360px) {
+  .brand-copy strong { font-size: 14px; }
+  .brand-copy small { letter-spacing: 1px; }
+  .site-main { width: calc(100% - 20px); }
+  .page-hero { padding: 22px 16px; }
+  .home-hero h1 { font-size: 29px; }
+  .calendar-day { min-height: 56px; }
+  .calendar-weekdays span { font-size: 9px; }
+  .calendar-month-label { max-width: 100px; }
+  .about-hero { align-items: flex-start; }
+  .about-mark { flex-basis: 58px; width: 58px; height: 58px; }
+  .member-label { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
