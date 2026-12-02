@@ -219,7 +219,7 @@ button { color: inherit; }
   border-radius: 14px;
 }
 
-.feed-card { padding: 22px; }
+.feed-card { overflow: hidden; }
 .feed-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .feed-author { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .author-mark, .member-mark {
@@ -235,12 +235,19 @@ button { color: inherit; }
   font-weight: 700;
 }
 
+.author-mark { overflow: hidden; }
+.author-mark img { width: 100%; height: 100%; object-fit: cover; }
 .author-copy { min-width: 0; }
 .author-copy strong { display: block; font-size: 13px; }
 .author-copy time { color: var(--muted); font-size: 11px; }
 .feed-tag { padding: 4px 9px; color: #ff777e; background: rgb(229 9 20 / 12%); border-radius: 6px; font-size: 10px; white-space: nowrap; }
-.feed-card h3 { margin: 17px 0 7px; font-size: 17px; line-height: 1.5; }
-.feed-card > p { margin: 0; color: #c4c4cb; font-size: 14px; line-height: 1.8; white-space: pre-line; }
+.feed-meta { padding: 16px 18px; }
+.feed-image { display: block; width: 100%; max-height: 560px; object-fit: cover; }
+.feed-embed { width: min(100%, 267px); margin: 0 auto; aspect-ratio: 267 / 476; }
+.feed-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.feed-copy { padding: 15px 18px 18px; }
+.feed-card h3 { margin: 0 0 7px; font-size: 17px; line-height: 1.5; }
+.feed-card p { margin: 0; color: #c4c4cb; font-size: 14px; line-height: 1.8; white-space: pre-line; }
 
 .page-heading { padding: 12px 0 22px; }
 .page-heading h1 i { margin-right: 8px; color: var(--red); }
@@ -552,7 +559,7 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
 .author-mark, .member-mark, .feed-tag, .calendar-day.has-events .calendar-day-number,
 .calendar-event-detail-meta, .match-meta span:last-child, .member-copy span,
 .calendar-event-label, .calendar-month-label, .color-chip { color: var(--red-dark); }
-.page-hero > p:not(.eyebrow), .feed-card > p, .about-hero p:not(.eyebrow),
+.page-hero > p:not(.eyebrow), .feed-card p, .about-hero p:not(.eyebrow),
 .modal-card p, .image-modal-card p { color: #73565a; }
 .hero-link { background: var(--red-dark); box-shadow: 0 8px 18px rgb(159 23 37 / 16%); }
 .hero-link:hover { background: #7f101c; }
@@ -639,9 +646,10 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
   .brand-copy small { font-size: 8px; }
   .team-badge { padding: 5px 8px; font-size: 10px; }
   .home-hero h1 { font-size: clamp(29px, 9vw, 40px); }
-  .feed-card { padding: 16px; }
+  .feed-meta { padding: 14px; }
+  .feed-copy { padding: 14px; }
   .feed-card h3 { font-size: 15px; }
-  .feed-card > p { font-size: 13px; }
+  .feed-card p { font-size: 13px; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .about-hero { align-items: flex-start; gap: 15px; padding: 22px 17px; }
   .about-mark { flex-basis: 68px; width: 68px; height: 68px; font-size: 18px; }
@@ -720,10 +728,8 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
   }
   .filter-row::-webkit-scrollbar { display: none; }
   .filter-button { min-height: 40px; flex: 0 0 auto; padding: 8px 13px; }
-  .feed-card { padding: 16px; }
   .feed-meta { align-items: flex-start; }
   .feed-tag { max-width: 98px; overflow: hidden; text-overflow: ellipsis; }
-  .feed-card h3 { margin-top: 14px; }
   .page-heading { padding: 4px 0 16px; }
   .schedule-filters { margin: 0; }
   .calendar-widget { padding: 14px 8px; }

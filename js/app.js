@@ -76,9 +76,8 @@ function renderFeedFilters() {
   if (!container) return;
   const categories = [
     { key: "all", label: "ทั้งหมด" },
-    { key: "rules", label: "กฎระเบียบ" },
-    { key: "budget", label: "งบประมาณ & คะแนน" },
-    { key: "schedule", label: "กิจกรรม" }
+    { key: "schedule", label: "กิจกรรม" },
+    { key: "announcement", label: "ประกาศ" }
   ];
 
   container.innerHTML = categories.map((category) => `
@@ -108,22 +107,43 @@ function renderFeed() {
     return;
   }
 
-  container.innerHTML = filtered.map((post) => `
-    <article class="feed-card">
-      <div class="feed-meta">
-        <div class="feed-author">
-          <span class="author-mark" aria-hidden="true">RED</span>
-          <div class="author-copy">
-            <strong>${escapeHtml(post.author || "คณะสีแดง RED TEAM")}</strong>
-            <time>${escapeHtml(post.date || "")}</time>
+  container.innerHTML = filtered.map((post) => {
+    const avatar = post.avatar
+      ? `<img src="${escapeHtml(post.avatar)}" alt="" loading="lazy">`
+      : "RED";
+    const media = post.image
+      ? `<img class="feed-image" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.imageAlt || post.title || "ภาพประกอบโพสต์")}" loading="lazy">`
+      : post.embed === "facebook-reel"
+        ? `<div class="feed-embed">
+            <iframe
+              src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1531153958830399%2F&amp;show_text=false&amp;width=267&amp;t=0"
+              title="วิดีโอ Facebook Reel จาก RED TEAM"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>`
+        : "";
+
+    return `
+      <article class="feed-card">
+        <div class="feed-meta">
+          <div class="feed-author">
+            <span class="author-mark" aria-hidden="true">${avatar}</span>
+            <div class="author-copy">
+              <strong>${escapeHtml(post.author || "คณะสีแดง RED TEAM")}</strong>
+              <time>${escapeHtml(post.date || "")}</time>
+            </div>
           </div>
+          <span class="feed-tag">${escapeHtml(post.tag || "ประกาศ")}</span>
         </div>
-        <span class="feed-tag">${escapeHtml(post.tag || "ประกาศ")}</span>
-      </div>
-      <h3>${escapeHtml(post.title || "ประกาศ")}</h3>
-      <p>${escapeHtml(post.content || "")}</p>
-    </article>
-  `).join("");
+        ${media}
+        <div class="feed-copy">
+          ${post.title ? `<h3>${escapeHtml(post.title)}</h3>` : ""}
+          <p>${escapeHtml(post.content || "")}</p>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
 async function loadSchedule() {
