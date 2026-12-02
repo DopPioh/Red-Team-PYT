@@ -36,6 +36,13 @@
       <p>ภาพกิจกรรมและข้อมูลการแข่งขันของคณะสีแดง</p>
     </section>
     <section class="section-block" aria-label="ภาพกิจกรรม">
+      <div class="gallery-tools">
+        <label class="gallery-search" for="gallery-search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="gallery-search" type="search" placeholder="ค้นหาภาพหรือหมวดหมู่" autocomplete="off">
+        </label>
+        <div id="gallery-filters" class="filter-row gallery-filters" aria-label="หมวดหมู่แกลเลอรี"></div>
+      </div>
       <div id="gallery-grid" class="gallery-grid"></div>
     </section>
   </main>

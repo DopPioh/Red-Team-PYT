@@ -1,18 +1,22 @@
 [
   {
-    "src": "images/image_14e9a8.jpg",
-    "caption": "กำหนดวันขึ้นซ้อมเชียร์ Sport Day 2026"
+    "src": "images/Sport Day 2026.jpg",
+    "caption": "กำหนดกิจกรรมและวันซ้อม Sport Day 2026",
+    "category": "กำหนดการ"
   },
   {
-    "src": "images/image_14e9e8.jpg",
-    "caption": "ตารางการแข่งขันกีฬาเปตอง"
+    "src": "images/Match Schedule/เปตอง.jpg",
+    "caption": "ตารางการแข่งขันกีฬาเปตอง",
+    "category": "ตารางกีฬา"
   },
   {
-    "src": "images/image_14ea04.jpg",
-    "caption": "ตารางการแข่งขันกีฬาวอลเลย์บอล"
+    "src": "images/Match Schedule/วอลเล่.jpg",
+    "caption": "ตารางการแข่งขันกีฬาวอลเลย์บอล",
+    "category": "ตารางกีฬา"
   },
   {
-    "src": "images/image_14ea0a.jpg",
-    "caption": "ตารางการแข่งขันกีฬาตะกร้อ"
+    "src": "images/Match Schedule/ตะกร้อ.jpg",
+    "caption": "ตารางการแข่งขันกีฬาตะกร้อ",
+    "category": "ตารางกีฬา"
   }
 ]

@@ -4,6 +4,8 @@ let scheduleData = { calendar: [], sports: [] };
 let feedCategory = "all";
 let scheduleFilter = "all";
 let selectedCalendarDay = null;
+let galleryCategory = "ทั้งหมด";
+let gallerySearch = "";
 
 document.addEventListener("DOMContentLoaded", () => {
   if (page === "home") loadNews();
@@ -325,15 +327,52 @@ async function loadGallery() {
 
 function renderGallery(items) {
   const grid = document.querySelector("#gallery-grid");
-  if (!grid) return;
+  const filterRow = document.querySelector("#gallery-filters");
+  const searchInput = document.querySelector("#gallery-search");
+  if (!grid || !filterRow) return;
+
   if (!items.length) {
     showMessage(grid, "ยังไม่มีภาพในแกลเลอรี เพิ่มรายการภาพได้ใน data/gallery.json");
     return;
   }
 
-  grid.innerHTML = items.map((item, index) => `
-    <button class="gallery-card" type="button" data-gallery-index="${index}" aria-label="เปิดภาพ ${escapeHtml(item.caption)}">
+  const categories = ["ทั้งหมด", ...new Set(items.map((item) => item.category).filter(Boolean))];
+  filterRow.innerHTML = categories.map((category) => `
+    <button class="filter-button ${category === galleryCategory ? "active" : ""}" type="button" data-gallery-category="${escapeHtml(category)}">
+      ${escapeHtml(category)}
+    </button>
+  `).join("");
+
+  filterRow.querySelectorAll("[data-gallery-category]").forEach((button) => {
+    button.addEventListener("click", () => {
+      galleryCategory = button.dataset.galleryCategory;
+      renderGallery(items);
+    });
+  });
+
+  if (searchInput) {
+    searchInput.value = gallerySearch;
+    searchInput.oninput = () => {
+      gallerySearch = searchInput.value.trim().toLowerCase();
+      renderGallery(items);
+    };
+  }
+
+  const filteredItems = items.filter((item) => {
+    const inCategory = galleryCategory === "ทั้งหมด" || item.category === galleryCategory;
+    const searchable = `${item.caption || ""} ${item.category || ""}`.toLowerCase();
+    return inCategory && searchable.includes(gallerySearch);
+  });
+
+  if (!filteredItems.length) {
+    showMessage(grid, "ไม่พบรูปภาพที่ตรงกับคำค้นหรือหมวดหมู่");
+    return;
+  }
+
+  grid.innerHTML = filteredItems.map((item, index) => `
+    <button class="gallery-card" type="button" data-gallery-index="${items.indexOf(item)}" aria-label="เปิดภาพ ${escapeHtml(item.caption)}">
       <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" loading="lazy">
+      <span class="gallery-category">${escapeHtml(item.category || "ทั่วไป")}</span>
       <span class="gallery-caption">${escapeHtml(item.caption)}</span>
     </button>
   `).join("");
@@ -342,13 +381,13 @@ function renderGallery(items) {
     image.addEventListener("error", () => image.closest(".gallery-card").classList.add("is-missing"), { once: true });
   });
 
-  grid.addEventListener("click", (event) => {
+  grid.onclick = (event) => {
     const button = event.target.closest("[data-gallery-index]");
     if (!button || button.classList.contains("is-missing")) return;
     const item = items[Number(button.dataset.galleryIndex)];
     const image = button.querySelector("img");
     if (item && image && image.complete && image.naturalWidth > 0) openImageModal(item.src, item.caption);
-  });
+  };
 }
 
 async function loadMembers() {
