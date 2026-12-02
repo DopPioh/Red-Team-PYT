@@ -188,7 +188,7 @@ function renderSchedule() {
                 <div class="match-card">
                   <div class="match-meta"><span>${escapeHtml(match.date)} · ${escapeHtml(match.time)}</span><span>${escapeHtml(match.court)}</span></div>
                   <p>${escapeHtml(match.pair)}</p>
-                  <small>ผลการแข่งขัน: ${escapeHtml(match.result)}</small>
+                  <small class="match-result${isRedWinner(match.result) ? " red-winner" : ""}">ผลการแข่งขัน: ${escapeHtml(match.result)}</small>
                 </div>
               `).join("") || '<p class="calendar-empty">ยังไม่มีรายการแข่งขัน</p>'}
             </div>
@@ -200,6 +200,10 @@ function renderSchedule() {
   }
 
   container.innerHTML = groups.length ? groups.join("") : '<p class="empty-state">ยังไม่มีข้อมูลกำหนดการในหมวดนี้</p>';
+}
+
+function isRedWinner(result) {
+  return /(?:^|\s)สีแดง\s*ชนะ(?:$|\s|\d)/.test(String(result || "").trim());
 }
 
 const thaiMonths = [

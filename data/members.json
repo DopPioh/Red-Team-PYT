@@ -29,6 +29,13 @@
       "imagePosition": "center 35%"
     },
     {
+      "name": "ศุกร์",
+      "role": "Head ฉาก",
+      "room": "IT401",
+      "image": "images/student/sook.jpg",
+      "imagePosition": "center 35%"
+    },
+    {
       "name": "เนส",
       "role": "ควบคุมกีฬา & Head ตะกร้อ",
       "room": "IT401",
@@ -39,7 +46,7 @@
       "name": "วุฒิ",
       "role": "Head เปตอง ",
       "room": "IT401",
-      "image": "images/student/wit.jpg",
+      "image": "images/student/wut.jpg",
       "imagePosition": "center 35%"
     },
     {

@@ -201,7 +201,7 @@ button { color: inherit; }
   border: 1px solid var(--border);
   border-radius: 999px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 15px;
   transition: 150ms ease;
 }
 
@@ -324,10 +324,10 @@ button { color: inherit; }
   box-shadow: inset 0 0 0 1px rgb(229 9 20 / 18%);
 }
 
-.calendar-event-detail-meta { display: flex; justify-content: space-between; gap: 8px; color: #ff777e; font-size: 11px; }
+.calendar-event-detail-meta { display: flex; justify-content: space-between; gap: 8px; color: #ff777e; font-size: 18px; }
 .calendar-event-detail-meta span:last-child { color: var(--muted); text-align: right; }
-.calendar-event-detail.cheer-practice-detail .calendar-event-detail-meta span:last-child { color: #ff969b; font-weight: 700; }
-.calendar-event-detail h4 { margin: 6px 0 0; font-size: 13px; }
+.calendar-event-detail.cheer-practice-detail .calendar-event-detail-meta span:last-child { color: #ff969b; font-weight: 500; }
+.calendar-event-detail h4 { margin: 6px 0 0; font-size: 15px; }
 .calendar-empty { margin: 0; padding: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; font-size: 12px; }
 
 .sports-section { display: grid; gap: 16px; }
@@ -339,10 +339,11 @@ button { color: inherit; }
 .sport-card h3 i { margin-right: 6px; color: #ff6b72; }
 .match-list { display: grid; gap: 8px; margin-top: 13px; }
 .match-card { padding: 12px; background: var(--page); border: 1px solid var(--border); border-radius: 9px; }
-.match-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+.match-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 15px; }
 .match-meta span:last-child { color: #ff777e; text-align: right; }
-.match-card p { margin: 6px 0 0; font-size: 13px; font-weight: 600; }
-.match-card small { display: block; margin-top: 4px; color: var(--muted); }
+.match-card p { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
+.match-card small { display: block; margin-top: 4px; font-size: 18px; color: #ff777e; }
+.match-card small.red-winner { color: #16803c; }
 
  .gallery-tools { display: grid; gap: 12px; margin-bottom: 16px; }
 .gallery-search {
@@ -447,7 +448,7 @@ button { color: inherit; }
   align-items: center;
   gap: 10px;
   color: var(--red-dark);
-  font-size: 12px;
+  font-size: 17px;
   font-weight: 700;
 }
 .student-section-label::before, .student-section-label::after {
@@ -494,13 +495,13 @@ button { color: inherit; }
   color: #fff;
   background: var(--red-dark);
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 .student-info { display: grid; gap: 4px; padding: 13px; }
 .student-info strong { font-size: 15px; }
 .student-info span { color: var(--red-dark); font-size: 12px; line-height: 1.4; }
-.student-info small { color: var(--muted); font-size: 10px; }
+.student-info small { color: var(--muted); font-size: 12px; }
 .member-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
 .member-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px; }
 .member-info { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -533,7 +534,7 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
   box-shadow: 0 1px 18px rgb(159 23 37 / 6%);
 }
 .brand-copy small, .nav-link, .author-copy time, .calendar-weekdays span,
-.match-meta, .match-card small, .member-label, .calendar-more,
+.match-meta, .member-label, .calendar-more,
 .calendar-event-detail-meta span:last-child, .page-heading > p:last-child,
 .site-footer, .modal-close { color: var(--muted); }
 .nav-link:hover, .nav-link[aria-current="page"] { color: var(--red-dark); background: var(--accent-soft); }
@@ -652,7 +653,7 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
   .calendar-widget-header h2, .sports-section-header h2 { font-size: 16px; }
   .calendar-month-label { padding: 5px 8px; font-size: 10px; }
   .calendar-weekdays, .calendar-grid { gap: 3px; }
-  .calendar-weekdays span { padding: 6px 0; font-size: 10px; }
+  .calendar-weekdays span { padding: 6px 0; font-size: 12px; }
   .calendar-day { min-height: 58px; gap: 4px; padding: 5px 3px; border-radius: 6px; }
   .calendar-day-number { font-size: 11px; }
   .calendar-highlight-badge { padding: 1px 3px; font-size: 7px; }
@@ -747,9 +748,9 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
   .student-card-featured { width: min(100%, 260px); }
   .student-photo { aspect-ratio: 4 / 5; }
   .student-info { padding: 10px 8px; }
-  .student-info strong { font-size: 13px; }
-  .student-info span { font-size: 10px; }
-  .student-info small { font-size: 9px; }
+  .student-info strong { font-size: 20px; }
+  .student-info span { font-size: 15px; }
+  .student-info small { font-size: 10px; }
   .student-rank { top: 7px; left: 7px; font-size: 9px; }
   .member-card { gap: 8px; padding: 12px; }
   .member-label { max-width: 82px; text-align: center; }
