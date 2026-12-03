@@ -271,6 +271,31 @@ button { color: inherit; }
 .score-team-name { color: var(--team-color); font-weight: 600; }
 .score-team-card strong { color: var(--text); font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
 .score-team-unit { color: var(--muted); font-size: 12px; }
+.radar-panel { display: grid; gap: 10px; padding: 18px; background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 28px rgb(159 23 37 / 5%); }
+.radar-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.radar-heading h2 { margin: 0; font-size: 20px; }
+.radar-heading .eyebrow { margin: 0 0 4px; }
+.radar-heading > span { color: var(--muted); font-size: 12px; }
+.radar-team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.radar-team-card { display: grid; justify-items: center; min-width: 0; padding: 14px 10px 12px; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+.radar-team-heading { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 0 9px; }
+.radar-team-heading h3 { margin: 0; color: var(--team-color); font-size: 16px; }
+.radar-team-heading > span { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.radar-team-chart { display: block; width: min(100%, 500px); height: auto; overflow: visible; }
+.radar-outer-ring { fill: #fffaf7; stroke: #dfd6d1; stroke-width: 8; }
+.radar-grid-ring { fill: none; stroke: #dfd6d1; stroke-width: 1.5; }
+.radar-axis { stroke: #c9c0bc; stroke-width: 1; }
+.radar-axis-label { fill: var(--text); font-family: "Prompt", sans-serif; font-size: 16px; }
+.radar-team-area { stroke: none; fill: var(--team-color); fill-opacity: 0.34; }
+.radar-team-line { fill: none; stroke: var(--team-color); stroke-width: 3; stroke-linecap: round; }
+.radar-team-marker { fill: var(--team-color); stroke: #fff; stroke-width: 1.5; }
+.radar-team--red { --team-color: #d9303e; }
+.radar-team--pink { --team-color: #e879ad; }
+.radar-team--blue { --team-color: #4285d4; }
+.radar-team--purple { --team-color: #8b62bb; }
+.radar-team-total { margin: -3px 0 0; color: var(--muted); font-size: 12px; }
+.radar-team-total strong { margin-left: 4px; color: var(--team-color); font-size: 16px; }
+.radar-note { margin: 0; color: var(--muted); font-size: 12px; text-align: center; }
 .score-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
 .score-table { width: 100%; min-width: 580px; border-collapse: collapse; text-align: center; }
 .score-table caption { padding: 16px; color: var(--text); font-size: 16px; font-weight: 600; text-align: left; }
@@ -667,6 +692,13 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
   .score-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .score-team-card { padding: 14px; }
   .score-summary-heading { align-items: flex-start; flex-direction: column; }
+  .radar-panel { padding: 14px 8px; }
+  .radar-heading { align-items: flex-start; flex-direction: column; padding: 0 7px; }
+  .radar-heading h2 { font-size: 17px; }
+  .radar-team-grid { grid-template-columns: 1fr; gap: 10px; }
+  .radar-team-card { padding: 12px 8px; }
+  .radar-team-chart { width: min(100%, 430px); }
+  .radar-axis-label { font-size: 19px; }
   .sport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mobile-nav {
     position: fixed;

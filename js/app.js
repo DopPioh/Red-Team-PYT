@@ -51,9 +51,10 @@ async function loadScores() {
 
 function renderScoreboard(data) {
   const summary = document.querySelector("#score-summary");
+  const radarContainer = document.querySelector("#radar-chart");
   const tableHead = document.querySelector("#score-table-head");
   const tableBody = document.querySelector("#score-table-body");
-  if (!summary || !tableHead || !tableBody) return;
+  if (!summary || !radarContainer || !tableHead || !tableBody) return;
 
   const colors = Array.isArray(data.colors) ? data.colors : [];
   const events = Array.isArray(data.events) ? data.events : [];
@@ -100,6 +101,7 @@ function renderScoreboard(data) {
       }).join("")}
     </div>
   `;
+  renderRadarChart(radarContainer, colors, events, totals);
 
   tableHead.innerHTML = `
     <tr>
@@ -118,6 +120,144 @@ function renderScoreboard(data) {
       }).join("")}
     </tr>
   `).join("");
+}
+
+function renderRadarChart(container, colors, events, totals) {
+  const radarEventIds = [
+    "takraw-men",
+    "takraw-women",
+    "volleyball-men",
+    "volleyball-women",
+    "petanque-men",
+    "petanque-women",
+    "petanque-mixed",
+    "basketball"
+  ];
+  const radarEvents = radarEventIds
+    .map((id) => events.find((event) => event.id === id))
+    .filter(Boolean);
+
+  if (!radarEvents.length) {
+    showMessage(container, "ยังไม่มีข้อมูลสำหรับกราฟเรดาร์");
+    return;
+  }
+
+  const width = 540;
+  const height = 460;
+  const centerX = 270;
+  const centerY = 226;
+  const radius = 126;
+  const labelRadius = 168;
+  const maxScore = 2;
+  const zeroScoreScale = 0.25;
+  const angleFor = (index) => -Math.PI / 2 + (Math.PI * 2 * index) / radarEvents.length;
+  const pointFor = (index, value, pointRadius) => {
+    const scale = zeroScoreScale + (1 - zeroScoreScale) * value / maxScore;
+    return {
+      x: centerX + Math.cos(angleFor(index)) * pointRadius * scale,
+      y: centerY + Math.sin(angleFor(index)) * pointRadius * scale
+    };
+  };
+  const axisPoint = (index, pointRadius) => ({
+    x: centerX + Math.cos(angleFor(index)) * pointRadius,
+    y: centerY + Math.sin(angleFor(index)) * pointRadius
+  });
+  const grid = `
+    <circle class="radar-outer-ring" cx="${centerX}" cy="${centerY}" r="${labelRadius + 5}"></circle>
+    ${[0.25, 0.5, 0.75, 1].map((scale) => {
+    const points = radarEvents.map((_, index) => {
+      const point = axisPoint(index, radius * scale);
+      return `${point.x.toFixed(2)},${point.y.toFixed(2)}`;
+    }).join(" ");
+    return `<polygon class="radar-grid-ring" points="${points}"></polygon>`;
+    }).join("")}
+  `;
+  const axes = radarEvents.map((event, index) => {
+    const point = axisPoint(index, radius);
+    const label = axisPoint(index, labelRadius);
+    const anchor = Math.abs(label.x - centerX) < 20
+      ? "middle"
+      : label.x > centerX ? "start" : "end";
+    const splitLabel = event.name.match(/^(.*?)(ชาย|หญิง|ผสม)$/);
+    const labelMarkup = splitLabel
+      ? `${escapeHtml(splitLabel[1])}<tspan x="${label.x.toFixed(2)}" dy="1.1em">${escapeHtml(splitLabel[2])}</tspan>`
+      : escapeHtml(event.name);
+    return `
+      <line class="radar-axis" x1="${centerX}" y1="${centerY}" x2="${point.x.toFixed(2)}" y2="${point.y.toFixed(2)}"></line>
+      <text class="radar-axis-label" x="${label.x.toFixed(2)}" y="${label.y.toFixed(2)}" text-anchor="${anchor}">
+        ${labelMarkup}
+      </text>
+    `;
+  }).join("");
+  const teamCharts = colors.map((color) => {
+    const colorClass = `radar-team--${escapeHtml(color.id)}`;
+    const values = radarEvents.map((event) => {
+      const value = event.scores && event.scores[color.id];
+      return value !== null && value !== undefined && value !== "" &&
+        Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : null;
+    });
+    const knownPoints = values.map((value, index) => pointFor(index, value ?? 0, radius));
+    const runs = [];
+    let currentRun = [];
+    knownPoints.forEach((point, index) => {
+      if (point) {
+        currentRun.push({ index, point });
+      } else if (currentRun.length) {
+        runs.push(currentRun);
+        currentRun = [];
+      }
+    });
+    if (currentRun.length) runs.push(currentRun);
+    if (runs.length > 1 && knownPoints[0] && knownPoints[knownPoints.length - 1]) {
+      runs[0] = [...runs[runs.length - 1], ...runs[0]];
+      runs.pop();
+    }
+
+    const areas = runs.filter((run) => run.length > 2).map((run) => `
+      <polygon class="radar-team-area ${colorClass}"
+        points="${run.map(({ point }) => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(" ")}"></polygon>
+    `).join("");
+    const lines = knownPoints.map((point, index) => {
+      const nextIndex = (index + 1) % knownPoints.length;
+      const nextPoint = knownPoints[nextIndex];
+      if (!point || !nextPoint) return "";
+      return `<line class="radar-team-line ${colorClass}" x1="${point.x.toFixed(2)}" y1="${point.y.toFixed(2)}" x2="${nextPoint.x.toFixed(2)}" y2="${nextPoint.y.toFixed(2)}"></line>`;
+    }).join("");
+    const markers = knownPoints.map((point) => point
+      ? `<circle class="radar-team-marker ${colorClass}" cx="${point.x.toFixed(2)}" cy="${point.y.toFixed(2)}" r="4"></circle>`
+      : "").join("");
+    const score = totals.find((item) => item.id === color.id);
+    const recorded = values.filter((value) => value !== null).length;
+    const chartTitleId = `radar-title-${escapeHtml(color.id)}`;
+    const chartDescriptionId = `radar-description-${escapeHtml(color.id)}`;
+
+    return `
+      <article class="radar-team-card ${colorClass}">
+        <header class="radar-team-heading">
+          <h3>${escapeHtml(color.name)}</h3>
+          <span>${recorded} / ${radarEvents.length} รายการ</span>
+        </header>
+        <svg class="radar-team-chart" viewBox="0 0 ${width} ${height}" role="img"
+          aria-labelledby="${chartTitleId} ${chartDescriptionId}">
+          <title id="${chartTitleId}">สถานะคะแนนของ${escapeHtml(color.name)}</title>
+          <desc id="${chartDescriptionId}">กราฟเรดาร์ 8 รายการ คะแนน แกนที่ยังไม่มีคะแนนจะแสดงเป็น 0 คะแนน</desc>
+          ${grid}
+          ${axes}
+          ${areas}
+          ${lines}
+          ${markers}
+        </svg>
+        <p class="radar-team-total">คะแนนรวม <strong>${score && score.hasScore ? score.points.toLocaleString("th-TH") : "—"}</strong></p>
+      </article>
+    `;
+  }).join("");
+
+  container.innerHTML = `
+    <div class="radar-heading">
+      <div><p class="eyebrow">SPORTS COMPARISON</p><h2>กราฟเรดาร์ 8 รายการ</h2></div>
+    </div>
+    <div class="radar-team-grid">${teamCharts}</div>
+  `;
 }
 
 async function loadNews() {
