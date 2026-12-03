@@ -59,17 +59,23 @@
     {
       "name": "วุ้นเส้น",
       "role": "Head ขบวน",
-      "room": "ไม่ทราบ"
+      "room": "ไม่ทราบ",
+      "image": "images/student/blue.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "แพม",
       "role": "Head สแตน",
-      "room": "ไม่ทราบ"
+      "room": "ไม่ทราบ",
+      "image": "images/student/black.jpg",
+      "imagePosition": "center 35%"
     },
     {
       "name": "อร",
       "role": "Head หลีดเดอร์",
-      "room": "ไม่ทราบ"
+      "room": "ไม่ทราบ",
+      "image": "images/student/yellow.jpg",
+      "imagePosition": "center 35%"
     }
   ],
   "advisors": [
