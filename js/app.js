@@ -8,6 +8,7 @@ let scheduleSportCategory = "";
 let selectedCalendarDay = null;
 let galleryCategory = "ทั้งหมด";
 let gallerySearch = "";
+let galleryAlbumId = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   if (page === "home") loadNews();
@@ -374,26 +375,36 @@ function renderCalendar(calendar) {
 
 async function loadGallery() {
   try {
-    const items = await loadData("data/gallery.json");
-    renderGallery(Array.isArray(items) ? items : []);
+    const [items, albums] = await Promise.all([
+      loadData("data/gallery.json"),
+      loadData("data/sport_albums.json")
+    ]);
+    renderGallery(Array.isArray(items) ? items : [], Array.isArray(albums) ? albums : []);
   } catch (error) {
     console.error(error);
     showMessage(document.querySelector("#gallery-grid"), "โหลดแกลเลอรีไม่สำเร็จ กรุณาลองใหม่ภายหลัง");
   }
 }
 
-function renderGallery(items) {
+function renderGallery(items, albums) {
   const grid = document.querySelector("#gallery-grid");
   const filterRow = document.querySelector("#gallery-filters");
   const searchInput = document.querySelector("#gallery-search");
-  if (!grid || !filterRow) return;
+  const albumHeading = document.querySelector("#gallery-album-heading");
+  if (!grid || !filterRow || !albumHeading) return;
 
-  if (!items.length) {
+  if (!items.length && !albums.length) {
     showMessage(grid, "ยังไม่มีภาพในแกลเลอรี เพิ่มรายการภาพได้ใน data/gallery.json");
     return;
   }
 
-  const categories = ["ทั้งหมด", ...new Set(items.map((item) => item.category).filter(Boolean))];
+  const categories = [
+    "ทั้งหมด",
+    ...new Set([
+      ...items.map((item) => item.category).filter(Boolean),
+      ...albums.map((album) => album.title).filter(Boolean)
+    ])
+  ];
   filterRow.innerHTML = categories.map((category) => `
     <button class="filter-button ${category === galleryCategory ? "active" : ""}" type="button" data-gallery-category="${escapeHtml(category)}">
       ${escapeHtml(category)}
@@ -403,7 +414,8 @@ function renderGallery(items) {
   filterRow.querySelectorAll("[data-gallery-category]").forEach((button) => {
     button.addEventListener("click", () => {
       galleryCategory = button.dataset.galleryCategory;
-      renderGallery(items);
+      galleryAlbumId = null;
+      renderGallery(items, albums);
     });
   });
 
@@ -411,37 +423,91 @@ function renderGallery(items) {
     searchInput.value = gallerySearch;
     searchInput.oninput = () => {
       gallerySearch = searchInput.value.trim().toLowerCase();
-      renderGallery(items);
+      renderGallery(items, albums);
     };
   }
 
-  const filteredItems = items.filter((item) => {
+  const selectedAlbum = albums.find((album) => album.id === galleryAlbumId);
+  const albumCategory = albums.find((album) => album.title === galleryCategory);
+  const showAlbumPhotos = Boolean(selectedAlbum);
+  const visibleAlbums = (galleryCategory === "ทั้งหมด" ? albums : albumCategory ? [albumCategory] : [])
+    .filter((album) => {
+      const searchable = `${album.title} ${album.images.length} รูป`.toLowerCase();
+      return searchable.includes(gallerySearch) ||
+        album.images.some((src) => src.toLowerCase().includes(gallerySearch));
+    });
+  const visibleItems = items.filter((item) => {
     const inCategory = galleryCategory === "ทั้งหมด" || item.category === galleryCategory;
     const searchable = `${item.caption || ""} ${item.category || ""}`.toLowerCase();
     return inCategory && searchable.includes(gallerySearch);
   });
+  const photos = showAlbumPhotos
+    ? selectedAlbum.images.map((src, index) => ({
+        src,
+        caption: `${selectedAlbum.title} · รูปที่ ${index + 1}`
+      })).filter((photo) => `${photo.caption} ${photo.src}`.toLowerCase().includes(gallerySearch))
+    : visibleItems;
 
-  if (!filteredItems.length) {
-    showMessage(grid, "ไม่พบรูปภาพที่ตรงกับคำค้นหรือหมวดหมู่");
-    return;
-  }
+  albumHeading.innerHTML = showAlbumPhotos ? `
+    <div class="gallery-album-heading">
+      <button class="filter-button" type="button" data-close-album>
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> กลับไปหน้าอัลบั้ม
+      </button>
+      <div>
+        <h2>${escapeHtml(selectedAlbum.title)}</h2>
+        <p>${photos.length} รูปภาพ</p>
+      </div>
+    </div>
+  ` : "";
+  albumHeading.onclick = (event) => {
+    if (!event.target.closest("[data-close-album]")) return;
+    galleryAlbumId = null;
+    renderGallery(items, albums);
+  };
 
-  grid.innerHTML = filteredItems.map((item, index) => `
-    <button class="gallery-card" type="button" data-gallery-index="${items.indexOf(item)}" aria-label="เปิดภาพ ${escapeHtml(item.caption)}">
+  const albumCards = visibleAlbums.map((album) => `
+    <button class="gallery-album-card" type="button" data-open-album="${escapeHtml(album.id)}"
+      aria-label="เปิดอัลบั้ม${escapeHtml(album.title)} มี ${album.images.length} รูป">
+      <img src="${escapeHtml(album.images[0])}" alt="" loading="lazy">
+      <span class="gallery-album-info">
+        <strong>${escapeHtml(album.title)}</strong>
+        <small>${album.images.length} รูปภาพ</small>
+      </span>
+      <i class="fa-solid fa-images gallery-album-icon" aria-hidden="true"></i>
+    </button>
+  `).join("");
+
+  const photoCards = photos.map((item, index) => `
+    <button class="gallery-card" type="button" data-gallery-index="${index}" aria-label="เปิดภาพ ${escapeHtml(item.caption)}">
       <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" loading="lazy">
-      <span class="gallery-category">${escapeHtml(item.category || "ทั่วไป")}</span>
       <span class="gallery-caption">${escapeHtml(item.caption)}</span>
     </button>
   `).join("");
 
+  grid.innerHTML = `${showAlbumPhotos ? "" : albumCards}${photoCards}`;
+  if (!grid.children.length) {
+    showMessage(grid, "ไม่พบรูปภาพที่ตรงกับคำค้นหรือหมวดหมู่");
+    return;
+  }
+
   grid.querySelectorAll("img").forEach((image) => {
-    image.addEventListener("error", () => image.closest(".gallery-card").classList.add("is-missing"), { once: true });
+    image.addEventListener("error", () => {
+      const card = image.closest(".gallery-card, .gallery-album-card");
+      if (card) card.classList.add("is-missing");
+    }, { once: true });
   });
 
   grid.onclick = (event) => {
+    const albumButton = event.target.closest("[data-open-album]");
+    if (albumButton) {
+      galleryAlbumId = albumButton.dataset.openAlbum;
+      renderGallery(items, albums);
+      return;
+    }
+
     const button = event.target.closest("[data-gallery-index]");
     if (!button || button.classList.contains("is-missing")) return;
-    const item = items[Number(button.dataset.galleryIndex)];
+    const item = photos[Number(button.dataset.galleryIndex)];
     const image = button.querySelector("img");
     if (item && image && image.complete && image.naturalWidth > 0) openImageModal(item.src, item.caption);
   };

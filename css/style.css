@@ -393,7 +393,7 @@ button { color: inherit; }
   font-weight: 700;
 }
 .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.gallery-card {
+.gallery-card, .gallery-album-card {
   position: relative;
   overflow: hidden;
   aspect-ratio: 1;
@@ -405,8 +405,22 @@ button { color: inherit; }
   text-align: left;
 }
 
-.gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 180ms ease; }
-.gallery-card:hover img { transform: scale(1.04); }
+.gallery-card img, .gallery-album-card > img { width: 100%; height: 100%; object-fit: cover; transition: transform 180ms ease; }
+.gallery-card:hover img, .gallery-album-card:hover > img { transform: scale(1.04); }
+.gallery-album-card { display: block; color: #fff; }
+.gallery-album-card::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 82%));
+  content: "";
+}
+.gallery-album-info { position: absolute; right: 12px; bottom: 12px; left: 12px; z-index: 1; display: grid; gap: 2px; }
+.gallery-album-info strong { font-size: 15px; }
+.gallery-album-info small { color: rgb(255 255 255 / 82%); font-size: 12px; }
+.gallery-album-icon { position: absolute; top: 11px; right: 11px; z-index: 1; padding: 8px; background: rgb(0 0 0 / 42%); border-radius: 8px; }
+.gallery-album-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; }
+.gallery-album-heading h2 { margin: 0; font-size: 20px; }
+.gallery-album-heading p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .gallery-caption {
   position: absolute;
   right: 0;
@@ -418,8 +432,8 @@ button { color: inherit; }
 }
 
 .gallery-card.is-missing { display: grid; place-items: center; cursor: default; }
-.gallery-card.is-missing img { display: none; }
-.gallery-card.is-missing::before { content: "ยังไม่มีรูปภาพ"; position: absolute; top: 40%; color: var(--muted); font-size: 13px; }
+.gallery-card.is-missing img, .gallery-album-card.is-missing img { display: none; }
+.gallery-card.is-missing::before, .gallery-album-card.is-missing::before { content: "ยังไม่มีรูปภาพ"; position: absolute; top: 40%; color: var(--muted); font-size: 13px; }
 .gallery-card.is-missing .gallery-caption { background: none; }
 
 .about-hero {
