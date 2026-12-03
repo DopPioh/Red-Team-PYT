@@ -4,6 +4,7 @@ let socialPosts = [];
 let scheduleData = { calendar: [], sports: [] };
 let feedCategory = "all";
 let scheduleFilter = "all";
+let scheduleSportCategory = "";
 let selectedCalendarDay = null;
 let galleryCategory = "ทั้งหมด";
 let gallerySearch = "";
@@ -155,17 +156,15 @@ async function loadSchedule() {
       .map((item) => parseThaiDate(item.date))
       .find(Boolean);
     if (firstEventDate) selectedCalendarDay = firstEventDate.startDay;
+    renderScheduleFilters();
     renderSchedule();
     const filters = document.querySelector(".schedule-filters");
     filters.addEventListener("click", (event) => {
       const button = event.target.closest("[data-schedule-filter]");
       if (!button) return;
       scheduleFilter = button.dataset.scheduleFilter;
-      filters.querySelectorAll("[data-schedule-filter]").forEach((filterButton) => {
-        const isActive = filterButton === button;
-        filterButton.classList.toggle("active", isActive);
-        filterButton.setAttribute("aria-pressed", String(isActive));
-      });
+      scheduleSportCategory = button.dataset.sportCategory || "";
+      renderScheduleFilters();
       renderSchedule();
     });
 
@@ -183,26 +182,58 @@ async function loadSchedule() {
   }
 }
 
+function getSportCategory(sport) {
+  const name = String(sport || "").trim();
+  return name.replace(/\s*\([^)]*\)\s*$/, "").trim() || name;
+}
+
+function renderScheduleFilters() {
+  const container = document.querySelector(".schedule-filters");
+  if (!container) return;
+  const sports = Array.isArray(scheduleData.sports) ? scheduleData.sports : [];
+  const categories = [...new Set(sports.map((group) => getSportCategory(group.sport)).filter(Boolean))];
+  const filters = [
+    { key: "all", label: "ทั้งหมด" },
+    { key: "calendar", label: "ปฏิทินกิจกรรม" },
+    ...categories.map((category) => ({ key: "sport", label: category, category }))
+  ];
+
+  container.innerHTML = filters.map((filter) => {
+    const active = scheduleFilter === filter.key &&
+      (filter.key !== "sport" || scheduleSportCategory === filter.category);
+    return `
+      <button class="filter-button${active ? " active" : ""}" type="button"
+        data-schedule-filter="${filter.key}"${filter.category ? ` data-sport-category="${escapeHtml(filter.category)}"` : ""}
+        aria-pressed="${active}">
+        ${escapeHtml(filter.label)}
+      </button>
+    `;
+  }).join("");
+}
+
 function renderSchedule() {
   const container = document.querySelector("#schedule-content");
   if (!container) return;
   const groups = [];
   const calendar = Array.isArray(scheduleData.calendar) ? scheduleData.calendar : [];
   const sports = Array.isArray(scheduleData.sports) ? scheduleData.sports : [];
+  const filteredSports = scheduleFilter === "sport"
+    ? sports.filter((group) => getSportCategory(group.sport) === scheduleSportCategory)
+    : sports;
 
-  if (scheduleFilter !== "sports" && calendar.length) {
+  if (scheduleFilter !== "sport" && calendar.length) {
     groups.push(renderCalendar(calendar));
   }
 
-  if (scheduleFilter !== "calendar" && sports.length) {
+  if (scheduleFilter !== "calendar" && filteredSports.length) {
     groups.push(`
       <section class="sports-section">
         <header class="sports-section-header">
           <div><p class="eyebrow">SPORT DAY 2026</p><h2>ตารางแข่งขันกีฬา</h2></div>
-          <span>${sports.length} ชนิดกีฬา</span>
+          <span>${filteredSports.length} ประเภทการแข่งขัน</span>
         </header>
         <div class="sport-grid">
-        ${sports.map((group) => `
+        ${filteredSports.map((group) => `
           <article class="sport-card">
             <h3><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${escapeHtml(group.sport)}</h3>
             <div class="match-list">
