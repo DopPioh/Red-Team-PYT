@@ -62,5 +62,15 @@
       "images/Cheerleader/LINE_ALBUM_ขบวน spd69_261203_4.jpg",
       "images/Cheerleader/LINE_ALBUM_ขบวน spd69_261203_5.jpg"
     ]
+  },
+  {
+    "id": "match-schedule",
+    "title": "ตารางการแข่งขัน",
+    "images": [
+      "images/Match Schedule/4 dec.jpg",
+      "images/Match Schedule/ตะกร้อ.jpg",
+      "images/Match Schedule/วอลเล่.jpg",
+      "images/Match Schedule/เปตอง.jpg"
+    ]
   }
 ]
