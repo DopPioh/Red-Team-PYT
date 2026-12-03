@@ -13,6 +13,7 @@ let galleryAlbumId = null;
 document.addEventListener("DOMContentLoaded", () => {
   if (page === "home") loadNews();
   if (page === "schedule") loadSchedule();
+  if (page === "statistics") loadScores();
   if (page === "gallery") loadGallery();
   if (page === "about") loadMembers();
   initModalEvents();
@@ -36,6 +37,87 @@ function escapeHtml(value) {
 
 function showMessage(container, message) {
   if (container) container.innerHTML = `<p class="empty-state">${escapeHtml(message)}</p>`;
+}
+
+async function loadScores() {
+  try {
+    const data = await loadData("data/scores.json");
+    renderScoreboard(data);
+  } catch (error) {
+    console.error(error);
+    showMessage(document.querySelector("#score-summary"), "โหลดคะแนนรวมไม่สำเร็จ กรุณาลองใหม่ภายหลัง");
+  }
+}
+
+function renderScoreboard(data) {
+  const summary = document.querySelector("#score-summary");
+  const tableHead = document.querySelector("#score-table-head");
+  const tableBody = document.querySelector("#score-table-body");
+  if (!summary || !tableHead || !tableBody) return;
+
+  const colors = Array.isArray(data.colors) ? data.colors : [];
+  const events = Array.isArray(data.events) ? data.events : [];
+  if (!colors.length || !events.length) {
+    showMessage(summary, "ยังไม่มีข้อมูลคะแนน");
+    return;
+  }
+
+  const totals = colors.map((color) => {
+    let points = 0;
+    let hasScore = false;
+    events.forEach((event) => {
+      const score = event.scores && event.scores[color.id];
+      if (score === null || score === undefined || score === "") return;
+      const numericScore = Number(score);
+      if (!Number.isFinite(numericScore) || numericScore < 0) return;
+      points += numericScore;
+      hasScore = true;
+    });
+    return { ...color, points, hasScore };
+  });
+  const highestScore = Math.max(0, ...totals.map((color) => color.points));
+  const recordedEvents = events.filter((event) => colors.some((color) => {
+    const score = event.scores && event.scores[color.id];
+    return score !== null && score !== undefined && score !== "" &&
+      Number.isFinite(Number(score)) && Number(score) >= 0;
+  })).length;
+
+  summary.innerHTML = `
+    <div class="score-summary-heading">
+      <div><p class="eyebrow">OVERALL STANDINGS</p><h2>อันดับคะแนนสะสม</h2></div>
+      <span>${recordedEvents} / ${events.length} รายการที่บันทึกแล้ว</span>
+    </div>
+    <div class="score-team-grid">
+      ${totals.map((color) => {
+        const rank = color.hasScore && highestScore > 0 && color.points === highestScore ? "leader" : "";
+        return `
+          <article class="score-team-card score-team-card--${escapeHtml(color.id)} ${rank}">
+            <span class="score-team-name">${escapeHtml(color.name)}</span>
+            <strong>${color.hasScore ? color.points.toLocaleString("th-TH") : "—"}</strong>
+            <span class="score-team-unit">${color.hasScore ? "คะแนน" : "รออัปเดต"}</span>
+          </article>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  tableHead.innerHTML = `
+    <tr>
+      <th scope="col">รายการแข่งขัน</th>
+      ${colors.map((color) => `<th class="score-column--${escapeHtml(color.id)}" scope="col">${escapeHtml(color.name)}</th>`).join("")}
+    </tr>
+  `;
+  tableBody.innerHTML = events.map((event) => `
+    <tr>
+      <th scope="row">${escapeHtml(event.name)}</th>
+      ${colors.map((color) => {
+        const score = event.scores && event.scores[color.id];
+        const validScore = score !== null && score !== undefined && score !== "" &&
+          Number.isFinite(Number(score)) && Number(score) >= 0;
+        return `<td>${validScore ? Number(score).toLocaleString("th-TH") : '<span class="score-pending">—</span>'}</td>`;
+      }).join("")}
+    </tr>
+  `).join("");
 }
 
 async function loadNews() {
