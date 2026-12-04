@@ -38,6 +38,7 @@
     </section>
     <section class="section-block score-section" aria-label="สรุปคะแนนการแข่งขัน">
       <div id="score-summary" class="score-summary" aria-live="polite"></div>
+      <section id="score-day-status" class="score-day-status" aria-label="สถานะสรุปคะแนนรายวัน" aria-live="polite"></section>
       <div id="radar-chart" class="radar-panel" aria-live="polite"></div>
       <div class="score-table-wrap">
         <table class="score-table">
@@ -48,6 +49,22 @@
       </div>
     </section>
   </main>
+
+  <dialog id="score-day-dialog" class="score-day-dialog" aria-labelledby="score-day-dialog-title">
+    <div class="score-day-dialog-content">
+      <header class="score-day-dialog-header">
+        <div>
+          <p class="eyebrow">DAILY MATCH RESULTS</p>
+          <h2 id="score-day-dialog-title"></h2>
+          <p id="score-day-dialog-meta"></p>
+        </div>
+        <form method="dialog" class="score-day-dialog-close-form">
+          <button class="score-day-dialog-close" type="submit" aria-label="ปิดหน้าต่าง">×</button>
+        </form>
+      </header>
+      <div id="score-day-dialog-table" class="score-day-dialog-table-container"></div>
+    </div>
+  </dialog>
 
   <footer class="site-footer"><p>© 2026 RED TEAM · Sport Day PYT 2026</p></footer>
   <nav class="mobile-nav" aria-label="เมนูหลัก">

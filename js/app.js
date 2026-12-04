@@ -41,20 +41,220 @@ function showMessage(container, message) {
 
 async function loadScores() {
   try {
-    const data = await loadData("data/scores.json");
-    renderScoreboard(data);
+    const [data, schedule, statusData] = await Promise.all([
+      loadData("data/scores.json"),
+      loadData("data/schedule.json"),
+      loadData("data/score_statuses.json")
+    ]);
+    data.events = getScoreEvents(data, schedule);
+    const dayStatuses = getScoreDayStatuses(schedule, statusData);
+    renderScoreboard(data, dayStatuses);
+    initScoreDayDialog(dayStatuses, data.colors);
   } catch (error) {
     console.error(error);
     showMessage(document.querySelector("#score-summary"), "โหลดคะแนนรวมไม่สำเร็จ กรุณาลองใหม่ภายหลัง");
   }
 }
 
-function renderScoreboard(data) {
+function getScoreEvents(data, schedule) {
+  const colors = Array.isArray(data.colors) ? data.colors : [];
+  const events = Array.isArray(data.events) ? data.events : [];
+  const sports = Array.isArray(schedule.sports) ? schedule.sports : [];
+  const colorIds = new Set(colors.map((color) => color.id));
+  const eventIds = new Set(events.map((event) => event.id));
+  const sportsByEvent = new Map();
+
+  sports.forEach((sport) => {
+    if (!sport.eventId || !eventIds.has(sport.eventId)) {
+      throw new Error(`ไม่พบ eventId ที่ถูกต้องสำหรับกีฬา "${sport.sport}"`);
+    }
+    if (sportsByEvent.has(sport.eventId)) {
+      throw new Error(`พบ eventId ซ้ำในกำหนดการ: ${sport.eventId}`);
+    }
+    sportsByEvent.set(sport.eventId, sport);
+  });
+
+  return events.map((event) => {
+    const scores = Object.fromEntries(colors.map((color) => [color.id, 0]));
+    const sport = sportsByEvent.get(event.id);
+    let recordedMatches = 0;
+
+    (sport && Array.isArray(sport.matches) ? sport.matches : []).forEach((match) => {
+      if (match.winnerTeamId === null || match.winnerTeamId === undefined) return;
+      if (!colorIds.has(match.winnerTeamId)) {
+        throw new Error(`รหัสสีผู้ชนะไม่ถูกต้องในกีฬา "${sport.sport}": ${match.winnerTeamId}`);
+      }
+      scores[match.winnerTeamId] += 1;
+      recordedMatches += 1;
+    });
+
+    return { ...event, scores, recordedMatches };
+  });
+}
+
+function getScoreDayStatuses(schedule, statusData) {
+  const configuredStatuses = statusData.statuses;
+  if (!configuredStatuses || typeof configuredStatuses !== "object" || Array.isArray(configuredStatuses)) {
+    throw new Error("ข้อมูลสถานะสรุปผลรายวันไม่ถูกต้อง");
+  }
+
+  const days = new Map();
+  (Array.isArray(schedule.sports) ? schedule.sports : []).forEach((sport) => {
+    (Array.isArray(sport.matches) ? sport.matches : []).forEach((match) => {
+      if (!match.date) throw new Error(`ไม่พบวันที่แข่งขันในกีฬา "${sport.sport}"`);
+      const day = days.get(match.date) || {
+        date: match.date,
+        totalMatches: 0,
+        recordedMatches: 0,
+        matches: []
+      };
+      day.totalMatches += 1;
+      const hasWinner = match.winnerTeamId !== null && match.winnerTeamId !== undefined;
+      if (hasWinner) {
+        day.recordedMatches += 1;
+      }
+      day.matches.push({
+        sport: sport.sport,
+        winnerTeamId: hasWinner ? match.winnerTeamId : null
+      });
+      days.set(match.date, day);
+    });
+  });
+
+  Object.keys(configuredStatuses).forEach((date) => {
+    if (!days.has(date)) throw new Error(`ไม่พบวันที่ ${date} ในกำหนดการแข่งขัน`);
+  });
+
+  return [...days.values()].map((day) => {
+    if (!Object.prototype.hasOwnProperty.call(configuredStatuses, day.date)) {
+      throw new Error(`ยังไม่ได้กำหนดสถานะสรุปผลสำหรับวันที่ ${day.date}`);
+    }
+    const status = configuredStatuses[day.date];
+    if (status !== "in_progress" && status !== "finalized") {
+      throw new Error(`สถานะสรุปผลไม่ถูกต้องสำหรับวันที่ ${day.date}: ${status}`);
+    }
+    return { ...day, status };
+  }).sort((left, right) => {
+    const leftDate = parseThaiDate(left.date);
+    const rightDate = parseThaiDate(right.date);
+    if (!leftDate || !rightDate) return left.date.localeCompare(right.date, "th");
+    return leftDate.year - rightDate.year ||
+      leftDate.monthIndex - rightDate.monthIndex ||
+      leftDate.startDay - rightDate.startDay;
+  });
+}
+
+function renderScoreDayStatuses(container, days) {
+  const labels = {
+    in_progress: "กำลังสรุปผล",
+    finalized: "สรุปผลเสร็จสิ้นแล้ว"
+  };
+  const icons = {
+    in_progress: "fa-solid fa-clock",
+    finalized: "fa-solid fa-circle-check"
+  };
+
+  container.innerHTML = `
+    <div class="score-day-status-heading">
+      <div><p class="eyebrow">DAILY SCORE STATUS</p><h2>สถานะสรุปคะแนนรายวัน</h2></div>
+      <span>กำหนดสถานะแยกตามวันแข่งขัน</span>
+    </div>
+    <div class="score-day-status-grid">
+      ${days.map((day) => {
+        return `
+        <button class="score-day-status-card" type="button" data-score-day="${escapeHtml(day.date)}" aria-haspopup="dialog">
+            <span class="score-day-status-meta">
+              <span class="score-day-status-date">${escapeHtml(day.date)}</span>
+              <span class="score-status-badge score-status-badge--${day.status}">
+                <i class="${icons[day.status]}" aria-hidden="true"></i> ${labels[day.status]}
+              </span>
+            </span>
+            <span class="score-day-status-count">บันทึกผลแล้ว ${day.recordedMatches} / ${day.totalMatches} แมตช์</span>
+            <span class="score-day-status-hint">กดเพื่อดูตารางคะแนนรายวัน</span>
+        </button>
+      `;
+      }).join("") || '<p class="empty-state">ยังไม่มีวันแข่งขัน</p>'}
+    </div>
+  `;
+}
+
+function initScoreDayDialog(days, colors) {
+  const statusContainer = document.querySelector("#score-day-status");
+  const dialog = document.querySelector("#score-day-dialog");
+  if (!statusContainer || !dialog) return;
+
+  statusContainer.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-score-day]");
+    if (!button) return;
+    const day = days.find((item) => item.date === button.dataset.scoreDay);
+    if (!day) throw new Error(`ไม่พบข้อมูลผลการแข่งขันของวันที่ ${button.dataset.scoreDay}`);
+    renderScoreDayDialog(dialog, day, colors);
+    dialog.showModal();
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dialog.close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && dialog.open) {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+}
+
+function renderScoreDayDialog(dialog, day, colors) {
+  const statusLabels = {
+    in_progress: "กำลังสรุปผล",
+    finalized: "สรุปผลเสร็จสิ้นแล้ว"
+  };
+  dialog.querySelector("#score-day-dialog-title").textContent = day.date;
+  dialog.querySelector("#score-day-dialog-meta").textContent =
+    `${statusLabels[day.status]} · บันทึกผลแล้ว ${day.recordedMatches} / ${day.totalMatches} แมตช์`;
+
+  const sportRows = new Map();
+  day.matches.forEach((match) => {
+    const row = sportRows.get(match.sport) || {
+      name: match.sport,
+      scores: Object.fromEntries(colors.map((color) => [color.id, 0]))
+    };
+    if (match.winnerTeamId) row.scores[match.winnerTeamId] += 1;
+    sportRows.set(match.sport, row);
+  });
+
+  dialog.querySelector("#score-day-dialog-table").innerHTML = `
+    <div class="score-table-wrap score-day-dialog-table-wrap">
+      <table class="score-table">
+        <caption>ผลการแข่งขันแยกตามรายการ</caption>
+        <thead>
+          <tr>
+            <th scope="col">รายการแข่งขัน</th>
+            ${colors.map((color) => `<th class="score-column--${escapeHtml(color.id)}" scope="col">${escapeHtml(color.name)}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${[...sportRows.values()].map((row) => `
+            <tr>
+              <th scope="row">${escapeHtml(row.name)}</th>
+              ${colors.map((color) => `<td>${row.scores[color.id].toLocaleString("th-TH")}</td>`).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderScoreboard(data, dayStatuses) {
   const summary = document.querySelector("#score-summary");
+  const statusContainer = document.querySelector("#score-day-status");
   const radarContainer = document.querySelector("#radar-chart");
   const tableHead = document.querySelector("#score-table-head");
   const tableBody = document.querySelector("#score-table-body");
-  if (!summary || !radarContainer || !tableHead || !tableBody) return;
+  if (!summary || !statusContainer || !radarContainer || !tableHead || !tableBody) return;
 
   const colors = Array.isArray(data.colors) ? data.colors : [];
   const events = Array.isArray(data.events) ? data.events : [];
@@ -64,43 +264,31 @@ function renderScoreboard(data) {
   }
 
   const totals = colors.map((color) => {
-    let points = 0;
-    let hasScore = false;
-    events.forEach((event) => {
-      const score = event.scores && event.scores[color.id];
-      if (score === null || score === undefined || score === "") return;
-      const numericScore = Number(score);
-      if (!Number.isFinite(numericScore) || numericScore < 0) return;
-      points += numericScore;
-      hasScore = true;
-    });
-    return { ...color, points, hasScore };
+    const points = events.reduce((total, event) => total + event.scores[color.id], 0);
+    return { ...color, points };
   });
   const highestScore = Math.max(0, ...totals.map((color) => color.points));
-  const recordedEvents = events.filter((event) => colors.some((color) => {
-    const score = event.scores && event.scores[color.id];
-    return score !== null && score !== undefined && score !== "" &&
-      Number.isFinite(Number(score)) && Number(score) >= 0;
-  })).length;
+  const recordedEvents = events.filter((event) => event.recordedMatches > 0).length;
 
   summary.innerHTML = `
     <div class="score-summary-heading">
       <div><p class="eyebrow">OVERALL STANDINGS</p><h2>อันดับคะแนนสะสม</h2></div>
-      <span>${recordedEvents} / ${events.length} รายการที่บันทึกแล้ว</span>
+      <span>${recordedEvents} / ${events.length} กีฬาที่มีผลการแข่งขัน</span>
     </div>
     <div class="score-team-grid">
       ${totals.map((color) => {
-        const rank = color.hasScore && highestScore > 0 && color.points === highestScore ? "leader" : "";
+        const rank = highestScore > 0 && color.points === highestScore ? "leader" : "";
         return `
           <article class="score-team-card score-team-card--${escapeHtml(color.id)} ${rank}">
             <span class="score-team-name">${escapeHtml(color.name)}</span>
-            <strong>${color.hasScore ? color.points.toLocaleString("th-TH") : "—"}</strong>
-            <span class="score-team-unit">${color.hasScore ? "คะแนน" : "รออัปเดต"}</span>
+            <strong>${color.points.toLocaleString("th-TH")}</strong>
+            <span class="score-team-unit">คะแนนจากแมตช์ที่ชนะ</span>
           </article>
         `;
       }).join("")}
     </div>
   `;
+  renderScoreDayStatuses(statusContainer, dayStatuses);
   renderRadarChart(radarContainer, colors, events, totals);
 
   tableHead.innerHTML = `
@@ -112,12 +300,7 @@ function renderScoreboard(data) {
   tableBody.innerHTML = events.map((event) => `
     <tr>
       <th scope="row">${escapeHtml(event.name)}</th>
-      ${colors.map((color) => {
-        const score = event.scores && event.scores[color.id];
-        const validScore = score !== null && score !== undefined && score !== "" &&
-          Number.isFinite(Number(score)) && Number(score) >= 0;
-        return `<td>${validScore ? Number(score).toLocaleString("th-TH") : '<span class="score-pending">—</span>'}</td>`;
-      }).join("")}
+      ${colors.map((color) => `<td>${event.scores[color.id].toLocaleString("th-TH")}</td>`).join("")}
     </tr>
   `).join("");
 }
@@ -148,7 +331,7 @@ function renderRadarChart(container, colors, events, totals) {
   const centerY = 226;
   const radius = 126;
   const labelRadius = 168;
-  const maxScore = 2;
+  const maxScore = 3;
   const zeroScoreScale = 0.25;
   const angleFor = (index) => -Math.PI / 2 + (Math.PI * 2 * index) / radarEvents.length;
   const pointFor = (index, value, pointRadius) => {
@@ -192,11 +375,9 @@ function renderRadarChart(container, colors, events, totals) {
   const teamCharts = colors.map((color) => {
     const colorClass = `radar-team--${escapeHtml(color.id)}`;
     const values = radarEvents.map((event) => {
-      const value = event.scores && event.scores[color.id];
-      return value !== null && value !== undefined && value !== "" &&
-        Number.isFinite(Number(value)) && Number(value) >= 0 ? Number(value) : null;
+      return event.scores[color.id];
     });
-    const knownPoints = values.map((value, index) => pointFor(index, value ?? 0, radius));
+    const knownPoints = values.map((value, index) => pointFor(index, value, radius));
     const runs = [];
     let currentRun = [];
     knownPoints.forEach((point, index) => {
@@ -227,7 +408,7 @@ function renderRadarChart(container, colors, events, totals) {
       ? `<circle class="radar-team-marker ${colorClass}" cx="${point.x.toFixed(2)}" cy="${point.y.toFixed(2)}" r="4"></circle>`
       : "").join("");
     const score = totals.find((item) => item.id === color.id);
-    const recorded = values.filter((value) => value !== null).length;
+    const recorded = radarEvents.filter((event) => event.recordedMatches > 0).length;
     const chartTitleId = `radar-title-${escapeHtml(color.id)}`;
     const chartDescriptionId = `radar-description-${escapeHtml(color.id)}`;
 
@@ -235,19 +416,19 @@ function renderRadarChart(container, colors, events, totals) {
       <article class="radar-team-card ${colorClass}">
         <header class="radar-team-heading">
           <h3>${escapeHtml(color.name)}</h3>
-          <span>${recorded} / ${radarEvents.length} รายการ</span>
+          <span>${recorded} / ${radarEvents.length} กีฬามีผล</span>
         </header>
         <svg class="radar-team-chart" viewBox="0 0 ${width} ${height}" role="img"
           aria-labelledby="${chartTitleId} ${chartDescriptionId}">
           <title id="${chartTitleId}">สถานะคะแนนของ${escapeHtml(color.name)}</title>
-          <desc id="${chartDescriptionId}">กราฟเรดาร์ 8 รายการ คะแนน แกนที่ยังไม่มีคะแนนจะแสดงเป็น 0 คะแนน</desc>
+          <desc id="${chartDescriptionId}">กราฟเรดาร์ 8 รายการ นับ 1 คะแนนต่อแมตช์ที่ชนะ และแมตช์ที่ยังไม่มีผลนับเป็น 0 คะแนน</desc>
           ${grid}
           ${axes}
           ${areas}
           ${lines}
           ${markers}
         </svg>
-        <p class="radar-team-total">คะแนนรวม <strong>${score && score.hasScore ? score.points.toLocaleString("th-TH") : "—"}</strong></p>
+        <p class="radar-team-total">คะแนนรวม <strong>${score ? score.points.toLocaleString("th-TH") : "0"}</strong></p>
       </article>
     `;
   }).join("");
@@ -256,6 +437,7 @@ function renderRadarChart(container, colors, events, totals) {
     <div class="radar-heading">
       <div><p class="eyebrow">SPORTS COMPARISON</p><h2>กราฟเรดาร์ 8 รายการ</h2></div>
     </div>
+    <p class="radar-note">ชนะ 1 คะแนนต่อแมตช์ · แมตช์ที่ยังไม่มีผลนับเป็น 0</p>
     <div class="radar-team-grid">${teamCharts}</div>
   `;
 }
@@ -460,13 +642,16 @@ function renderSchedule() {
           <article class="sport-card">
             <h3><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${escapeHtml(group.sport)}</h3>
             <div class="match-list">
-              ${(Array.isArray(group.matches) ? group.matches : []).map((match) => `
-                <div class="match-card">
-                  <div class="match-meta"><span>${escapeHtml(match.date)} · ${escapeHtml(match.time)}</span><span>${escapeHtml(match.court)}</span></div>
-                  <p>${escapeHtml(match.pair)}</p>
-                  <small class="match-result${isRedWinner(match.result) ? " red-winner" : ""}">ผลการแข่งขัน: ${escapeHtml(match.result)}</small>
-                </div>
-              `).join("") || '<p class="calendar-empty">ยังไม่มีรายการแข่งขัน</p>'}
+              ${(Array.isArray(group.matches) ? group.matches : []).map((match) => {
+                const result = getMatchResultText(match);
+                return `
+                  <div class="match-card">
+                    <div class="match-meta"><span>${escapeHtml(match.date)} · ${escapeHtml(match.time)}</span><span>${escapeHtml(match.court)}</span></div>
+                    <p>${escapeHtml(match.pair)}</p>
+                    <small class="match-result${isRedWinner(result) ? " red-winner" : ""}">ผลการแข่งขัน: ${escapeHtml(result)}</small>
+                  </div>
+                `;
+              }).join("") || '<p class="calendar-empty">ยังไม่มีรายการแข่งขัน</p>'}
             </div>
           </article>
         `).join("")}
@@ -480,6 +665,19 @@ function renderSchedule() {
 
 function isRedWinner(result) {
   return /(?:^|\s)สีแดง\s*ชนะ(?:$|\s|\d)/.test(String(result || "").trim());
+}
+
+function getMatchResultText(match) {
+  const teamNames = {
+    red: "สีแดง",
+    pink: "สีชมพู",
+    blue: "สีฟ้า",
+    purple: "สีม่วง"
+  };
+  const winner = teamNames[match.winnerTeamId];
+  if (!winner) return match.result || "-";
+  const score = String(match.result || "").match(/\d+\s*-\s*\d+/);
+  return `${winner}ชนะ${score ? ` ${score[0]}` : ""}`;
 }
 
 const thaiMonths = [

@@ -69,27 +69,31 @@
   "sports": [
     {
       "sport": "ตะกร้อ (ชาย)",
+      "eventId": "takraw-men",
       "matches": [
         {
           "date": "3 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 1: สีชมพู - สีฟ้า",
           "court": "สนาม 1",
-          "result": "สีชมพูชนะ"
+          "result": "สีชมพูชนะ",
+          "winnerTeamId": "pink"
         },
         {
           "date": "3 ธ.ค. 2569",
           "time": "15.00 - 15.30 น.",
           "pair": "คู่ที่ 2: สีม่วง - สีแดง",
           "court": "สนาม 1",
-          "result": "สีแดงชนะ"
+          "result": "สีแดงชนะ",
+          "winnerTeamId": "red"
         },
         {
           "date": "4 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 3: สีชมพู - สีแดง",
           "court": "สนาม 1",
-          "result": "-"
+          "result": "สีแดงชนะ",
+          "winnerTeamId": "red"
         },
         {
           "date": "4 ธ.ค. 2569",
@@ -116,20 +120,23 @@
     },
     {
       "sport": "ตะกร้อ (หญิง)",
+      "eventId": "takraw-women",
       "matches": [
         {
           "date": "3 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 1: สีฟ้า - สีแดง",
           "court": "สนาม 2",
-          "result": "สีฟ้าชนะ"
+          "result": "สีฟ้าชนะ",
+          "winnerTeamId": "blue"
         },
         {
           "date": "3 ธ.ค. 2569",
           "time": "15.00 - 15.30 น.",
           "pair": "คู่ที่ 2: สีม่วง - สีชมพู",
           "court": "สนาม 2",
-          "result": "สีชมพูชนะ"
+          "result": "สีชมพูชนะ",
+          "winnerTeamId": "pink"
         },
         {
           "date": "4 ธ.ค. 2569",
@@ -163,20 +170,23 @@
     },
     {
       "sport": "วอลเลย์บอล (ชาย)",
+      "eventId": "volleyball-men",
       "matches": [
         {
           "date": "3 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 1: สีแดง - สีม่วง",
           "court": "โดมสนาม 1",
-          "result": "สีม่วงชนะ"
+          "result": "สีม่วงชนะ",
+          "winnerTeamId": "purple"
         },
         {
           "date": "3 ธ.ค. 2569",
           "time": "15.00 - 15.30 น.",
           "pair": "คู่ที่ 2: สีฟ้า - สีชมพู",
           "court": "โดมสนาม 1",
-          "result": "สีฟ้าชนะ"
+          "result": "สีฟ้าชนะ",
+          "winnerTeamId": "blue"
         },
         {
           "date": "4 ธ.ค. 2569",
@@ -210,20 +220,23 @@
     },
     {
       "sport": "วอลเลย์บอล (หญิง)",
+      "eventId": "volleyball-women",
       "matches": [
         {
           "date": "3 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 1: สีม่วง - สีชมพู",
           "court": "โดมสนาม 2",
-          "result": "สีชมพูชนะ"
+          "result": "สีชมพูชนะ",
+          "winnerTeamId": "pink"
         },
         {
           "date": "3 ธ.ค. 2569",
           "time": "15.00 - 15.30 น.",
           "pair": "คู่ที่ 2: สีฟ้า - สีแดง",
           "court": "โดมสนาม 2",
-          "result": "สีแดงชนะ"
+          "result": "สีแดงชนะ",
+          "winnerTeamId": "red"
         },
         {
           "date": "4 ธ.ค. 2569",
@@ -257,27 +270,31 @@
     },
     {
       "sport": "เปตอง (ชาย)",
+      "eventId": "petanque-men",
       "matches": [
         {
           "date": "3 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 1: สีฟ้า - สีม่วง",
           "court": "สนาม 1",
-          "result": "สีม่วงชนะ"
+          "result": "สีม่วงชนะ",
+          "winnerTeamId": "purple"
         },
         {
           "date": "3 ธ.ค. 2569",
           "time": "15.00 - 15.30 น.",
           "pair": "คู่ที่ 2: สีชมพู - สีแดง",
           "court": "สนาม 2",
-          "result": "สีแดงชนะ 9 - 7"
+          "result": "สีแดงชนะ 9 - 7",
+          "winnerTeamId": "red"
         },
         {
           "date": "4 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 3: สีม่วง - สีแดง",
           "court": "สนาม 1",
-          "result": "-"
+          "result": "สีม่วงชนะ",
+          "winnerTeamId": "purple"
         },
         {
           "date": "4 ธ.ค. 2569",
@@ -304,27 +321,31 @@
     },
     {
       "sport": "เปตอง (หญิง)",
+      "eventId": "petanque-women",
       "matches": [
         {
           "date": "3 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 1: สีชมพู - สีแดง",
           "court": "สนาม 1",
-          "result": "สีแดงชนะ 9 - 2"
+          "result": "สีแดงชนะ 9 - 2",
+          "winnerTeamId": "red"
         },
         {
           "date": "3 ธ.ค. 2569",
           "time": "15.00 - 15.30 น.",
           "pair": "คู่ที่ 2: สีฟ้า - สีม่วง",
           "court": "สนาม 2",
-          "result": "สีม่วงชนะ"
+          "result": "สีม่วงชนะ",
+          "winnerTeamId": "purple"
         },
         {
           "date": "4 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 3: สีแดง - สีม่วง",
           "court": "สนาม 1",
-          "result": "-"
+          "result": "สีม่วงชนะ",
+          "winnerTeamId": "purple"
         },
         {
           "date": "4 ธ.ค. 2569",
@@ -351,27 +372,31 @@
     },
     {
       "sport": "เปตอง (ผสม)",
+      "eventId": "petanque-mixed",
       "matches": [
         {
           "date": "3 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 1: สีม่วง - สีชมพู",
           "court": "สนาม 1",
-          "result": "สีชมพูชนะ"
+          "result": "สีชมพูชนะ",
+          "winnerTeamId": "pink"
         },
         {
           "date": "3 ธ.ค. 2569",
           "time": "15.00 - 15.30 น.",
           "pair": "คู่ที่ 2: สีแดง - สีฟ้า",
           "court": "สนาม 2",
-          "result": "สีแดงชนะ 9 - 3"
+          "result": "สีแดงชนะ 9 - 3",
+          "winnerTeamId": "red"
         },
         {
           "date": "4 ธ.ค. 2569",
           "time": "14.20 - 14.50 น.",
           "pair": "คู่ที่ 3: สีชมพู - สีแดง",
           "court": "สนาม 1",
-          "result": "-"
+          "result": "สีแดงชนะ",
+          "winnerTeamId": "red"
         },
         {
           "date": "4 ธ.ค. 2569",

@@ -261,6 +261,34 @@ button { color: inherit; }
 .score-summary-heading h2 { margin: 0; font-size: 21px; }
 .score-summary-heading .eyebrow { margin: 0 0 4px; }
 .score-summary-heading > span { color: var(--muted); font-size: 12px; }
+.score-day-status { display: grid; gap: 12px; padding: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+.score-day-status-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.score-day-status-heading h2 { margin: 0; font-size: 18px; }
+.score-day-status-heading .eyebrow { margin: 0 0 4px; }
+.score-day-status-heading > span { color: var(--muted); font-size: 12px; }
+.score-day-status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.score-day-status-card { display: grid; width: 100%; min-width: 0; gap: 8px; padding: 12px; color: var(--text); font: inherit; text-align: left; background: #fffafa; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+.score-day-status-card:hover { background: #fff; border-color: #e6c8cd; transform: translateY(-1px); }
+.score-day-status-card:focus-visible { outline: 3px solid rgb(217 48 62 / 28%); outline-offset: 2px; }
+.score-day-status-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.score-day-status-date { font-size: 14px; font-weight: 600; }
+.score-day-status-count, .score-day-status-hint { color: var(--muted); font-size: 12px; }
+.score-day-status-hint { color: var(--red-dark); }
+.score-status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.score-status-badge--in_progress { color: #875600; background: #fff1cd; }
+.score-status-badge--finalized { color: #176b43; background: #e3f5e9; }
+.score-day-dialog { width: min(calc(100% - 32px), 760px); max-width: none; max-height: min(86vh, 780px); padding: 0; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 70px rgb(159 23 37 / 22%); }
+.score-day-dialog::backdrop { background: rgb(84 35 41 / 38%); backdrop-filter: blur(4px); }
+.score-day-dialog-content { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: min(86vh, 780px); }
+.score-day-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 22px 14px; border-bottom: 1px solid var(--border); }
+.score-day-dialog-header .eyebrow { margin: 0 0 4px; }
+.score-day-dialog-header h2 { margin: 0; font-size: 20px; }
+.score-day-dialog-header p:last-child { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.score-day-dialog-close-form { flex: 0 0 auto; margin: 0; }
+.score-day-dialog-close { display: grid; width: 34px; height: 34px; place-items: center; padding: 0; color: var(--red-dark); background: #fff5f6; border: 1px solid var(--border); border-radius: 50%; cursor: pointer; font-size: 24px; line-height: 1; }
+.score-day-dialog-close:focus-visible { outline: 3px solid rgb(217 48 62 / 28%); outline-offset: 2px; }
+.score-day-dialog-table-container { display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; overflow: hidden; }
+.score-day-dialog-table-wrap { height: 100%; min-height: 0; overflow: auto; border: 0; border-radius: 0 0 16px 16px; }
 .score-team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .score-team-card { display: grid; gap: 5px; padding: 18px; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--team-color); border-radius: 14px; box-shadow: 0 8px 28px rgb(159 23 37 / 5%); }
 .score-team-card--red { --team-color: #d9303e; }
@@ -693,6 +721,8 @@ body { background: linear-gradient(180deg, #fffafa 0%, #fff7f8 100%); }
   .score-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .score-team-card { padding: 14px; }
   .score-summary-heading { align-items: flex-start; flex-direction: column; }
+  .score-day-status { padding: 14px 12px; }
+  .score-day-status-heading { align-items: flex-start; flex-direction: column; }
   .radar-panel { padding: 14px 8px; }
   .radar-heading { align-items: flex-start; flex-direction: column; padding: 0 7px; }
   .radar-heading h2 { font-size: 17px; }

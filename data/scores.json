@@ -6,17 +6,17 @@
     { "id": "purple", "name": "สีม่วง" }
   ],
   "events": [
-    { "id": "takraw-men", "name": "ตะกร้อชาย", "scores": { "red": 1, "pink": 1, "blue": 0, "purple": 0 } },
-    { "id": "takraw-women", "name": "ตะกร้อหญิง", "scores": { "red": 0, "pink": 1, "blue": 1, "purple": 0 } },
-    { "id": "volleyball-men", "name": "วอลเลย์บอลชาย", "scores": { "red": 0, "pink": 0, "blue": 1, "purple": 1 } },
-    { "id": "volleyball-women", "name": "วอลเลย์บอลหญิง", "scores": { "red": 1, "pink": 1, "blue": 0, "purple": 0 } },
-    { "id": "petanque-men", "name": "เปตองชาย", "scores": { "red": 1, "pink": 0, "blue": 0, "purple": 1 } },
-    { "id": "petanque-women", "name": "เปตองหญิง", "scores": { "red": 1, "pink": 0, "blue": 0, "purple": 1 } },
-    { "id": "petanque-mixed", "name": "เปตองผสม", "scores": { "red": 1, "pink": 1, "blue": 0, "purple": 0 } },
-    { "id": "basketball", "name": "บาส", "scores": { "red": null, "pink": null, "blue": null, "purple": null } },
-    { "id": "badminton-men", "name": "แบดมินตันชาย", "scores": { "red": null, "pink": null, "blue": null, "purple": null } },
-    { "id": "badminton-women", "name": "แบดมินตันหญิง", "scores": { "red": null, "pink": null, "blue": null, "purple": null } },
-    { "id": "woodball", "name": "วู้ดบอล", "scores": { "red": null, "pink": null, "blue": null, "purple": null } },
-    { "id": "chairball", "name": "แชร์บอล", "scores": { "red": null, "pink": null, "blue": null, "purple": null } }
+    { "id": "takraw-men", "name": "ตะกร้อชาย" },
+    { "id": "takraw-women", "name": "ตะกร้อหญิง" },
+    { "id": "volleyball-men", "name": "วอลเลย์บอลชาย" },
+    { "id": "volleyball-women", "name": "วอลเลย์บอลหญิง" },
+    { "id": "petanque-men", "name": "เปตองชาย" },
+    { "id": "petanque-women", "name": "เปตองหญิง" },
+    { "id": "petanque-mixed", "name": "เปตองผสม" },
+    { "id": "basketball", "name": "บาส" },
+    { "id": "badminton-men", "name": "แบดมินตันชาย" },
+    { "id": "badminton-women", "name": "แบดมินตันหญิง" },
+    { "id": "woodball", "name": "วู้ดบอล" },
+    { "id": "chairball", "name": "แชร์บอล" }
   ]
 }
