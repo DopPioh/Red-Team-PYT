@@ -574,6 +574,26 @@ async function loadSchedule() {
     });
 
     document.querySelector("#schedule-content").addEventListener("click", (event) => {
+      const sportCategoryButton = event.target.closest("[data-sport-category]");
+      if (sportCategoryButton) {
+        scheduleFilter = "sport";
+        scheduleSportCategory = sportCategoryButton.dataset.sportCategory;
+        renderScheduleFilters();
+        renderSchedule();
+        document.querySelector(".sports-section-header h2")?.focus();
+        return;
+      }
+
+      const backButton = event.target.closest("[data-schedule-back]");
+      if (backButton) {
+        scheduleFilter = "all";
+        scheduleSportCategory = "";
+        renderScheduleFilters();
+        renderSchedule();
+        document.querySelector(".sports-section-header h2")?.focus();
+        return;
+      }
+
       const dayButton = event.target.closest("[data-calendar-day]");
       if (!dayButton) return;
       selectedCalendarDay = Number(dayButton.dataset.calendarDay);
@@ -622,39 +642,70 @@ function renderSchedule() {
   const groups = [];
   const calendar = Array.isArray(scheduleData.calendar) ? scheduleData.calendar : [];
   const sports = Array.isArray(scheduleData.sports) ? scheduleData.sports : [];
+  const sportsByCategory = new Map();
+  sports.forEach((group) => {
+    const category = getSportCategory(group.sport);
+    if (!sportsByCategory.has(category)) sportsByCategory.set(category, []);
+    sportsByCategory.get(category).push(group);
+  });
+  const categoryGroups = [...sportsByCategory.entries()];
   const filteredSports = scheduleFilter === "sport"
-    ? sports.filter((group) => getSportCategory(group.sport) === scheduleSportCategory)
+    ? sportsByCategory.get(scheduleSportCategory) || []
     : sports;
 
   if (scheduleFilter !== "sport" && calendar.length) {
     groups.push(renderCalendar(calendar));
   }
 
-  if (scheduleFilter !== "calendar" && filteredSports.length) {
+  if (scheduleFilter !== "calendar" && sports.length) {
+    const isCategorySelected = scheduleFilter === "sport";
+    const selectedCategory = isCategorySelected ? scheduleSportCategory : "";
+    const matchCount = (sportGroups) => sportGroups.reduce(
+      (total, group) => total + (Array.isArray(group.matches) ? group.matches.length : 0),
+      0
+    );
     groups.push(`
       <section class="sports-section">
         <header class="sports-section-header">
-          <div><p class="eyebrow">SPORT DAY 2026</p><h2>ตารางแข่งขันกีฬา</h2></div>
-          <span>${filteredSports.length} ประเภทการแข่งขัน</span>
+          <div>
+            <p class="eyebrow">SPORT DAY 2026</p>
+            <h2 tabindex="-1">${isCategorySelected ? `ตารางแข่งขัน${escapeHtml(selectedCategory)}` : "เลือกหมวดหมู่กีฬา"}</h2>
+          </div>
+          ${isCategorySelected
+            ? '<button class="sport-back-button" type="button" data-schedule-back><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> เลือกกีฬาอื่น</button>'
+            : `<span>${categoryGroups.length} หมวดหมู่กีฬา</span>`}
         </header>
         <div class="sport-grid">
-        ${filteredSports.map((group) => `
-          <article class="sport-card">
-            <h3><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${escapeHtml(group.sport)}</h3>
-            <div class="match-list">
-              ${(Array.isArray(group.matches) ? group.matches : []).map((match) => {
-                const result = getMatchResultText(match);
-                return `
-                  <div class="match-card">
-                    <div class="match-meta"><span>${escapeHtml(match.date)} · ${escapeHtml(match.time)}</span><span>${escapeHtml(match.court)}</span></div>
-                    <p>${escapeHtml(match.pair)}</p>
-                    <small class="match-result${isRedWinner(result) ? " red-winner" : ""}">ผลการแข่งขัน: ${escapeHtml(result)}</small>
-                  </div>
-                `;
-              }).join("") || '<p class="calendar-empty">ยังไม่มีรายการแข่งขัน</p>'}
-            </div>
-          </article>
-        `).join("")}
+        ${isCategorySelected
+          ? filteredSports.map((group) => `
+            <article class="sport-card">
+              <h3><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${escapeHtml(group.sport)}</h3>
+              <div class="match-list">
+                ${(Array.isArray(group.matches) ? group.matches : []).map((match) => {
+                  const result = getMatchResultText(match);
+                  return `
+                    <div class="match-card">
+                      <div class="match-meta"><span>${escapeHtml(match.date)} · ${escapeHtml(match.time)}</span><span>${escapeHtml(match.court)}</span></div>
+                      <p>${escapeHtml(match.pair)}</p>
+                      <small class="match-result${isRedWinner(result) ? " red-winner" : ""}">ผลการแข่งขัน: ${escapeHtml(result)}</small>
+                    </div>
+                  `;
+                }).join("") || '<p class="calendar-empty">ยังไม่มีรายการแข่งขัน</p>'}
+              </div>
+            </article>
+          `).join("")
+          : categoryGroups.map(([category, sportGroups]) => `
+            <button class="sport-category-card" type="button" data-sport-category="${escapeHtml(category)}"
+              aria-label="ดูตารางแข่งขัน${escapeHtml(category)}">
+              <span class="sport-category-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
+              <span class="sport-category-copy">
+                <strong>${escapeHtml(category)}</strong>
+                <span>${sportGroups.map((group) => escapeHtml(group.sport.slice(category.length).replace(/^\s*\(|\)$/g, "").trim() || "ทั่วไป")).join(" · ")}</span>
+                <small>${sportGroups.length} ประเภทการแข่งขัน · ${matchCount(sportGroups)} แมตช์</small>
+              </span>
+              <i class="fa-solid fa-chevron-right sport-category-arrow" aria-hidden="true"></i>
+            </button>
+          `).join("")}
         </div>
       </section>
     `);
